@@ -70,7 +70,7 @@ for (const id of navIds) {
   requireEqual(attr(probe, `data-${id}-research-count`), "1", `${id} must expose one research destination`, url);
   requireEqual(attr(probe, `data-${id}-research-last`), "true", `${id} research destination must remain last`, url);
   requireEqual(attr(probe, `data-${id}-research-class`), "true", `${id} research destination lost its secondary role class`, url);
-  requireEqual(attr(probe, `data-${id}-research-href`), id === "recurrencemobile" ? "./recurrence.html" : "./?view=research", `${id} research destination changed target`, url);
+  requireEqual(attr(probe, `data-${id}-research-href`), "./?view=research", `${id} research destination changed target`, url);
 
   const researchSize = Number.parseFloat(attr(probe, `data-${id}-research-font-size`) ?? "");
   const primarySize = Number.parseFloat(attr(probe, `data-${id}-primary-font-size`) ?? "");
@@ -87,8 +87,9 @@ requireEqual(attr(probe, "data-sexagenarydesktop-width"), "1200", "sexagenary de
 
 requireEqual(attr(probe, "data-recurrence-lede-hidden"), "false", "Research question must remain visible in the mobile first-screen flow", url);
 requireEqual(attr(probe, "data-recurrence-scope-hidden"), "true", "Recurrence mobile model scope note must stay out of the first-screen instrument flow", url);
-requireEqual(attr(probe, "data-recurrence-outline-visible"), "true", "Recurrence mobile lost its compact three-part research outline", url);
-requireEqual(attr(probe, "data-recurrence-outline-count"), "3", "Recurrence research outline must expose exactly three existing task owners", url);
+requireEqual(attr(probe, "data-recurrence-outline-visible"), "true", "Appendix lost its table of contents", url);
+requireEqual(attr(probe, "data-recurrence-outline-count"), "6", "Appendix contents must list the case, 01-03, the lab and the glossary", url);
+requireEqual(attr(probe, "data-recurrence-outline-matches-headings"), "true", "Appendix contents must use the chapter headings' own words", url);
 requireEqual(attr(probe, "data-recurrence-reading-fans-visible"), "true", "01 and lab cycle fans must be drawn outside any disclosure", url);
 requireEqual(attr(probe, "data-recurrence-lab-tools-closed"), "true", "The original phase fan and its tools belong in the closed researcher-tools disclosure", url);
 requireEqual(attr(probe, "data-recurrence-phase-fan-primary-visible"), "true", "Original three-cycle fan must stay complete (not a nested disclosure) once researcher tools are open", url);
@@ -114,13 +115,8 @@ requireEqual(attr(probe, "data-recurrence-delta-play-visible"), "true", "Recurre
 requireEqual(attr(probe, "data-recurrence-candidate-count"), "6", "Canonical recurrence candidates changed count", url);
 requireEqual(attr(probe, "data-recurrence-duplicate-candidates-hidden"), "true", "Other time must not visibly repeat the public recurrence candidates", url);
 requireEqual(attr(probe, "data-recurrence-shift-toolbar-one-row"), "true", "Other time toolbar must remain one physical row while open", url);
-requireEqual(attr(probe, "data-recurrence-question-text"), "八字多久會重複一次？", "Research question changed", url);
-// The opening answers in one sentence, then a to-scale overview; no alignment table.
+requireEqual(attr(probe, "data-recurrence-question-text"), "研究附錄：資料與方法", "Appendix title changed", url);
 requireEqual(attr(probe, "data-recurrence-alignment-count"), "0", "Research opening must not bring back the alignment table", url);
-requireEqual(attr(probe, "data-recurrence-next-text"), "橫線是時間，按比例畫：1,980 年只是 24,000 年的一小段。", "Research overview caption changed", url);
-requireEqual(attr(probe, "data-recurrence-spine-discrete"), "曆法上三個循環全部對上", "Research discrete spine lost fixed main-story state", url);
-requireEqual(attr(probe, "data-recurrence-spine-astronomy"), "但真正的節氣沒有回來", "Research astronomy spine lost fixed main-story state", url);
-requireEqual(attr(probe, "data-recurrence-spine-evidence"), "所以 24,000 年不是四柱的週期", "Research evidence spine lost fixed main-story state", url);
 
 for (const [label, dataName, minHeight] of [
   ["research outline link", "data-recurrence-outline-link-height", 42],
@@ -166,7 +162,7 @@ if (
     // comparison and Δ rail follow it inside the opened "try it" tools.
     && taskHeadBottom < phaseFanTop && phaseFanTop < comparisonTop
     && comparisonTop < comparisonBottom && comparisonBottom <= derivationTop)
-  || outlineHeight > 280
+  || outlineHeight > 300
 ) {
   throw new Error(
     `Recurrence mobile outline must stay compact and preserve the 01 reading order ` +

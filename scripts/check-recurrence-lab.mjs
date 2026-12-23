@@ -149,7 +149,7 @@ function expectDiscreteComprehension(dom, url) {
   if (!dom.includes('data-milestone="local-year-day"')) {
     throw new Error(`local Year+Day recurrence is not visually promoted in the derivation rail: ${url}`);
   }
-  if (!dom.includes("取 1,200 和 8,000 的最小公倍數，就是 24,000 年") ||
+  if (!dom.includes("組數必須同時是 3 和 20 的倍數，最少要 60 組，也就是 24,000 年") ||
       !dom.includes('data-diagram-grammar="condition-ladder"')) {
     throw new Error(`selected local→global condition ladder is missing from Research 01: ${url}`);
   }

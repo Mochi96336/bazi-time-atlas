@@ -630,7 +630,7 @@ function installRotationUncertainty() {
     }
     const endY = y(rotationRangeHours(ROTATION_END));
     el("circle", { class: "rotation-end", cx: x(ROTATION_END), cy: endY, r: 6 }, svg);
-    const endLabel = el("text", { class: "rotation-mark-label strong", x: x(ROTATION_END) - 12, y: endY + 22, "text-anchor": "end" }, svg);
+    const endLabel = el("text", { class: "rotation-mark-label strong", x: x(ROTATION_END) - 4, y: endY + (narrow ? 56 : 44), "text-anchor": "end" }, svg);
     endLabel.textContent = `26,026 年：全寬約 ${(2 * endDays).toFixed(0)} 天`;
   };
 

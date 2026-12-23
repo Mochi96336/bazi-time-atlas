@@ -5966,13 +5966,13 @@ body {
   padding-top: 0;
   border-top: 0;
 }
-.recurrence-shell .research-task > .research-task-head {
+.recurrence-shell :is(.research-task, .research-appendix-case) > .research-task-head {
   display: flex;
   align-items: baseline;
   gap: 16px;
   margin: 0 0 28px;
 }
-.recurrence-shell .research-task > .research-task-head .research-task-index {
+.recurrence-shell :is(.research-task, .research-appendix-case) > .research-task-head .research-task-index {
   color: var(--research-text-muted);
   font-size: 15px;
   font-weight: 700;
@@ -6471,10 +6471,13 @@ body {
   min-height: 44px; padding-block: 11px; color: var(--site-gold); font-size: 14px; cursor: pointer;
 }
 .research-appendix-toc {
-  display: flex; flex-wrap: wrap; column-gap: 22px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px;
   padding-bottom: 4px; border-top: 1px solid var(--site-line-subtle);
 }
 .research-appendix-directory:not([open]) > .research-appendix-toc { display: none; }
+.research-appendix-toc i {
+  flex: none; min-width: 2em; color: var(--site-ink-secondary); font-style: normal; font-variant-numeric: tabular-nums;
+}
 .research-appendix-toc a {
   display: inline-flex; align-items: center; min-height: 44px;
   color: var(--site-ink); font-size: 14px; text-decoration: none;
@@ -6500,12 +6503,26 @@ body {
   font-size: 16px; font-weight: 400; line-height: 1.7;
 }
 
+/* one distance between the figures of a section */
+#research-astronomy .research-drift-accumulation,
+#seasonal-drift-orbit-details.research-why-figure { margin-top: clamp(48px, 6vw, 80px); }
+.research-rotation-uncertainty { margin-bottom: clamp(40px, 5vw, 64px); }
+#research-astronomy .seasonal-drift-orbit-head > div > strong { color: var(--research-text-primary); font-size: 20px; line-height: 1.4; }
+.seasonal-orbit-bazi-label, .seasonal-orbit-bazi-label.is-selected { font-size: 13px; }
+#research-astronomy .seasonal-boundary-proof-head, #seasonal-drift-orbit-details .seasonal-drift-orbit-head { padding-inline: 0; }
+.seasonal-orbit-bazi-label { fill: var(--site-ink-secondary); }
+.seasonal-orbit-bazi-label.is-selected { fill: rgb(255, 227, 163); }
+.seasonal-orbit-time-label {
+  fill: rgb(255, 227, 163); font-size: 14px;
+  paint-order: stroke; stroke: var(--research-bg-page); stroke-width: 5px;
+}
+
 .appendix-return-figure {
   width: min(640px, 100%); margin: 18px 0 12px; padding: 14px 16px;
   border: 1px solid rgba(206,212,216,.18); background: var(--site-layer-1); color: var(--site-ink);
   font-family: var(--font-sans); font-variant-numeric: tabular-nums;
 }
-.recurrence-shell .appendix-rotation-example { margin: 20px auto 28px; }
+.recurrence-shell .appendix-rotation-example { margin: 20px 0 28px; }
 .appendix-return-figure figcaption { color: rgb(241, 232, 212); font-size: 15px; line-height: 1.5; }
 .appendix-return-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .appendix-return-pairs span { display: grid; gap: 2px; font-size: 13px; color: var(--site-ink-secondary); }
@@ -6565,7 +6582,9 @@ body {
 .appendix-rotation-ruler + .appendix-rotation-ruler { margin-top: 12px; }
 .appendix-rotation-track { display: grid; grid-template-columns: 1fr 1fr; }
 .appendix-rotation-track span { display: grid; place-items: center; z-index: 2; font-size: 12px; }
-.appendix-rotation-track span + span { border-inline-start: 1px dashed var(--site-gold); }
+/* names sit at the outer ends, clear of the band and its needle */
+.appendix-rotation-track span { justify-items: start; padding-inline: 8px; }
+.appendix-rotation-track span + span { justify-items: end; border-inline-start: 1px dashed var(--site-gold); }
 .appendix-rotation-track i {
   position: absolute; inset-block: 0; inset-inline-start: var(--band-start, 16.6667%); width: var(--band-width, 16.6667%);
   background: rgb(67, 88, 114); border-inline: 1px solid rgb(169, 189, 215);
@@ -6676,9 +6695,11 @@ body {
   .recurrence-shell :is(#research-discrete, #research-astronomy, #research-evidence, #research-lab) .research-task-head h2,
   .recurrence-shell #research-glossary h2 { font-size: 20px; }
   .recurrence-shell .research-task > .research-plain-conclusion { font-size: 15px; }
-  .research-appendix-toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+  .research-appendix-toc { grid-template-columns: minmax(0, 1fr); }
   .research-appendix-toc a { border-block-end: 1px solid rgba(206,212,216,.10); }
   .appendix-return-figure { padding: 12px; }
+  .seasonal-orbit-bazi-label, .seasonal-orbit-bazi-label.is-selected { font-size: 16px; }
+  .seasonal-orbit-time-label { font-size: 17px; }
   .research-glossary .glossary-group dl > div { grid-template-columns: 1fr; gap: 4px; }
   .research-glossary .glossary-index { column-gap: 12px; }
   .glossary-figure { padding-inline: 8px; }

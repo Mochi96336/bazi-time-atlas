@@ -61,7 +61,7 @@ for(const delta of [0,400,1980,24000]){
     'class="seasonal-drift-gap-line"',
     '0 = TT 時差為零',
     '先看結論 · 八字節界',
-    'id="seasonal-drift-selected-total-human">提前 10.883 天',
+    'id="seasonal-drift-selected-total-human">提前 14.124 天',
     'id="absolute-boundary-consequence"',
     'research-recurrence-conclusion',
     '模型內：並非固定時間下的精確節界回歸',
@@ -71,7 +71,7 @@ for(const delta of [0,400,1980,24000]){
     '節氣沒有回到原位',
     'id="four-pillar-determinacy"',
     'data-mode="shared-seasonal"',
-    'data-selected-longitude="315"',
+    'data-selected-longitude="165"',
     '年／月可回同柱 · 日／時未能判定',
     '探索工具 · 目前 Δ = '+delta.toLocaleString("en-US")+' 年 · 不影響上方固定 24,000 年主線'
   ],"always-visible main story @ delta="+delta);
@@ -95,7 +95,7 @@ for(const delta of [0,400,1980,24000]){
 const split=dump("split",0);
 requireTokens(split,[
   'data-mode="split"',
-  'id="seasonal-drift-selected-shape">+1.322 d',
+  'id="seasonal-drift-selected-shape">−1.918 d',
   'id="seasonal-drift-shape-span">4.022 d',
   'data-seasonal-drift-mode="split" aria-pressed="true"',
   '深入：為什麼不是固定提前 12 天？',

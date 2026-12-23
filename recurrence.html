@@ -34,18 +34,21 @@
       <details class="research-appendix-directory">
         <summary>查閱章節</summary>
         <nav class="research-appendix-toc" aria-label="附錄目錄">
-          <a href="#research-return-intervals">60 年與 180 年</a>
-          <a href="#research-discrete">24,000 年怎麼算</a>
-          <a href="#research-astronomy">十二節怎麼比</a>
-          <a href="#research-evidence">四柱怎麼判</a>
-          <a href="#research-lab">換日期驗算</a>
-          <a href="#research-glossary">名詞解釋</a>
+          <a href="#research-return-intervals"><i>例</i>為什麼相隔 60 或 180 年？</a>
+          <a href="#research-discrete"><i>01</i>粗略週期從哪裡來？</a>
+          <a href="#research-astronomy"><i>02</i>八字的節界回來了嗎？</a>
+          <a href="#research-evidence"><i>03</i>對八字意味著什麼？</a>
+          <a href="#research-lab"><i>↻</i>自己動手算</a>
+          <a href="#research-glossary"><i>※</i>名詞解釋</a>
         </nav>
       </details>
     </section>
 
     <section id="research-return-intervals" class="research-appendix-case" aria-labelledby="research-return-title">
-      <h2 id="research-return-title">為什麼相隔 60 或 180 年？</h2>
+      <header class="research-task-head">
+        <div class="research-task-index">例</div>
+        <div><h2 id="research-return-title">為什麼相隔 60 或 180 年？</h2></div>
+      </header>
       <p>原例的<a class="research-term" href="#term-pillars">四柱</a>是 <strong>丙午、丁酉、庚寅、甲申</strong>。丙午年每 60 年出現一次，庚寅日每 60 天才出現一次。酉月只有約一個月，所以換到下一個丙午年，也要看庚寅日有沒有落在白露與寒露之間。</p>
       <figure class="appendix-return-figure">
         <figcaption class="appendix-return-pairs">
@@ -152,7 +155,7 @@
           </div>
           <div class="seasonal-drift-stat cursor">
             <span>目前游標</span>
-            <strong><i id="seasonal-drift-selected-name">立春</i> · <b id="seasonal-drift-selected-longitude">315°</b></strong>
+            <strong><i id="seasonal-drift-selected-name">白露</i> · <b id="seasonal-drift-selected-longitude">165°</b></strong>
             <small class="total-only">這一刻：<b id="seasonal-drift-selected-total-human">—</b></small>
             <small class="split-only">完整差異 <b id="seasonal-drift-selected-total">—</b> · 去平均後 <b id="seasonal-drift-selected-shape">—</b></small>
             <small id="seasonal-drift-selected-bazi">—</small>
@@ -169,9 +172,9 @@
           </header>
           <svg id="seasonal-boundary-proof-svg" class="seasonal-drift-svg" role="img"
             aria-label="十二個八字節界相對零天重合基準的提前量；全部提前約十至十四天"></svg>
-          <p id="seasonal-boundary-reading" class="appendix-boundary-reading" aria-live="polite">立春比零線基準早約 10.9 天。</p>
+          <p id="seasonal-boundary-reading" class="appendix-boundary-reading" aria-live="polite">白露比零線基準早約 14.1 天。</p>
         </section>
-        <p class="research-figure-howto" data-figure-howto="02">先選立春。零線代表兩次立春恰好相隔 24,000 個公曆年。模型估計立春比這個基準早約 10.9 天。每條線用同樣的方法比較一個<a class="research-term" href="#term-jie">節</a>，可點圖上的線或用選單換一個節。</p>
+        <p class="research-figure-howto" data-figure-howto="02">先看白露。它是酉月的起點，案例的 9 月 13 日就在酉月裡。零線代表兩次白露恰好相隔 24,000 個公曆年。模型估計白露比這個基準早約 14.1 天。每條線用同樣的方法比較一個<a class="research-term" href="#term-jie">節</a>，可點圖上的線或用選單換一個節。</p>
         <p class="research-model-scope" id="seasonal-drift-method">算法：同一個節在 26026 年和 2026 年的到達時刻（TT，均勻流動的天文時間）相減，再扣掉整整 24,000 個公曆年（8,765,820 天）。數字來自深時間天文研究模型，26026 年的框架還沒有獨立驗證，所以是模型推算，不是實測。</p>
 
         <figure id="research-drift-accumulation" class="research-drift-accumulation" aria-labelledby="research-drift-accumulation-title">
@@ -180,7 +183,7 @@
             <span id="research-drift-accumulation-sentence">立春的時刻，和「同一個公曆日期」比，隨著年數拉長慢慢錯開。</span>
           </figcaption>
           <svg id="research-drift-accumulation-svg" viewBox="0 0 720 300" role="img" aria-labelledby="research-drift-accumulation-title research-drift-accumulation-sentence"></svg>
-          <p class="research-drift-accumulation-note">只有這四個年份有真實天文資料；點之間的虛線只是幫助閱讀，不代表中間年份的實際數值。</p>
+          <p class="research-drift-accumulation-note">這張圖改看立春，因為四個年份都有它的天文資料。只有這四個年份有真實天文資料；點之間的虛線只是幫助閱讀，不代表中間年份的實際數值。</p>
         </figure>
 
         <div id="seasonal-drift-orbit-details" class="seasonal-drift-orbit-details research-why-figure">
@@ -326,7 +329,7 @@
           <article class="determinacy-card" data-determinacy-pillar="day" data-status="pending" data-resolved="false"><header><span>日</span><strong>日柱</strong></header><div class="determinacy-status">—</div><p>—</p></article>
           <article class="determinacy-card" data-determinacy-pillar="hour" data-status="pending" data-resolved="false"><header><span>時</span><strong>時柱</strong></header><div class="determinacy-status">—</div><p>—</p></article>
         </div>
-        <p class="research-figure-howto" data-figure-howto="03">怎麼看：左邊兩柱只看太陽走到哪，所以能算出來；右邊兩柱還要知道地球轉到哪一刻，24,000 年後這一點算不準。</p>
+        <p class="research-figure-howto" data-figure-howto="03">怎麼看：年柱、月柱只看太陽走到哪，所以能算出來；日柱、時柱還要知道地球轉到哪一刻，24,000 年後這一點算不準。這裡沿用 02 選的節：白露開始酉月，所以月柱是案例的丁酉；在 02 換一個節，月柱會跟著變。</p>
         <div class="determinacy-foot"><strong>判定邊界：</strong> <span id="determinacy-footnote">—</span></div>
       </section>
 
