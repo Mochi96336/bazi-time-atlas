@@ -70,7 +70,7 @@ for (const id of navIds) {
   requireEqual(attr(probe, `data-${id}-research-count`), "1", `${id} must expose one research destination`, url);
   requireEqual(attr(probe, `data-${id}-research-last`), "true", `${id} research destination must remain last`, url);
   requireEqual(attr(probe, `data-${id}-research-class`), "true", `${id} research destination lost its secondary role class`, url);
-  requireEqual(attr(probe, `data-${id}-research-href`), "./recurrence.html", `${id} research destination changed target`, url);
+  requireEqual(attr(probe, `data-${id}-research-href`), id === "recurrencemobile" ? "./recurrence.html" : "./?view=research", `${id} research destination changed target`, url);
 
   const researchSize = Number.parseFloat(attr(probe, `data-${id}-research-font-size`) ?? "");
   const primarySize = Number.parseFloat(attr(probe, `data-${id}-primary-font-size`) ?? "");

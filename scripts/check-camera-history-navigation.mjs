@@ -20,6 +20,9 @@ for (const mode of ["mobile", "desktop"]) {
     "--headless=new", "--no-sandbox", "--disable-dev-shm-usage",
     "--enable-unsafe-swiftshader", "--use-angle=swiftshader-webgl",
     "--run-all-compositor-stages-before-draw",
+    // The research entrance fade never finishes on virtual time; this check is
+    // about the camera and the chosen instant, so it runs without the motion.
+    "--force-prefers-reduced-motion",
     "--window-size=" + (mode === "mobile" ? "600,950" : "1700,1080"),
     "--virtual-time-budget=45000", "--dump-dom", url.href
   ];
