@@ -75,9 +75,8 @@ const cases = {
     await b.ev(`document.querySelector("#research-again").click(), 1`);
     await until(b, `document.body.dataset.researchScene === "open0" && !document.querySelector("#research-hint").classList.contains("gone")`,
       "從頭再看 did not return to the opening");
-    // hidden by opacity, so read what is painted once the fade is over
-    await sleep(1500);
-    equal(await b.ev(`getComputedStyle(document.querySelector("#research-hint")).opacity`), "1", "the opening hint must be visible");
+    // hidden by opacity, so wait for the fade to finish (slow on CI runners)
+    await until(b, `getComputedStyle(document.querySelector("#research-hint")).opacity === "1"`, "the opening hint must be visible");
   }
 };
 
