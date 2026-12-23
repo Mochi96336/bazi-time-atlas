@@ -22,7 +22,7 @@ const proof = document.querySelector("#proof");
 const mode = new URLSearchParams(location.search).get("mode") === "desktop" ? "desktop" : "mobile";
 document.body.dataset.mode = mode;
 const home = new URL("../../?instant=2026-10-14T09%3A00%3A00.000Z", location.href);
-const research = new URL("../../recurrence.html", location.href);
+const otherPage = new URL("../../recurrence.html", location.href);
 const sleep = delay => new Promise(resolve => setTimeout(resolve, delay));
 const frame = win => new Promise(resolve => win.requestAnimationFrame(resolve));
 let lastError = "";
@@ -105,6 +105,10 @@ async function settledHome() {
   await until(() => {
     const pathname = stage.contentWindow.location.pathname;
     if (pathname !== home.pathname) return false;
+    // Leaving the research view dials back: wait until the wheel has landed.
+    if (stage.contentWindow.location.search.includes("view=research")) return false;
+    const instrument = stage.contentDocument.querySelector("#kinetic-instrument");
+    if (instrument?.dataset.view === "research" || instrument?.dataset.dial === "running") return false;
     snapshot();
     return true;
   }, "home camera never settled");
@@ -130,9 +134,16 @@ async function goToResearch() {
   const link = stage.contentDocument.querySelector(".site-nav .research-link");
   if (!link) throw new Error("home Research link missing");
   link.click();
-  await until(() => stage.contentWindow.location.pathname === research.pathname
-    && stage.contentDocument.readyState === "complete",
+  await until(() => stage.contentWindow.location.search === "?view=research"
+    && stage.contentWindow.__research?.ready,
     "research navigation did not complete");
+}
+
+async function goToOtherPage() {
+  stage.contentWindow.location.assign(otherPage.href);
+  await until(() => stage.contentWindow.location.pathname === otherPage.pathname
+    && stage.contentDocument.readyState === "complete",
+    "other page navigation did not complete");
 }
 
 try {
@@ -144,6 +155,11 @@ try {
   stage.contentWindow.addEventListener("pageshow", event => {
     if (event.persisted) persisted = true;
   }, { passive:true });
+  // Another document and back: the camera must survive a page restore.
+  await goToOtherPage();
+  stage.contentWindow.history.back();
+  const pageDrift = assertEquivalent(baseline, await settledHome(), "history.back from another page");
+  // The research view on the same page, and back to the chosen instant.
   await goToResearch();
   proof.dataset.phase = "research-ready-before-back";
   stage.contentWindow.history.back();
@@ -161,7 +177,7 @@ try {
   proof.textContent = JSON.stringify({
     mode, browserBack:true, researchNav:true, persisted,
     viewBox:baseline.viewBox, baselineMode:baseline.mode,
-    backDriftPx:backDrift, navigationDriftPx:navDrift,
+    pageBackDriftPx:pageDrift, backDriftPx:backDrift, navigationDriftPx:navDrift,
     backgroundCameraAligned:true, maxRotationDriftPx:Math.max(baseline.rotationDriftPx,browserBack.rotationDriftPx,siteLink.rotationDriftPx)
   });
   proof.dataset.phase = "pass";
