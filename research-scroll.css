@@ -7,6 +7,9 @@
 /* (phones: the atlas locks html and body to the screen, ≤480px; the research
    view must undo both or a finger cannot scroll, while scrollTo still can) */
 html[data-view="research"] {
+  /* The home has no scrollbar; one appearing here would shift the wheel. The
+     progress rail at the right edge shows the position instead. */
+  scrollbar-width: none;
   height: auto; overflow: visible; overflow-y: auto;
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
 }

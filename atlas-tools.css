@@ -1226,13 +1226,7 @@
    internal bottom inset, not from removing height from the instrument. */
 @media (min-width: 821px) {
   #kinetic-instrument[data-analysis-open="true"] {
-    height: max(720px, calc(100dvh - 64px));
-  }
-}
-
-@media (min-width: 1100px) {
-  #kinetic-instrument[data-analysis-open="true"] {
-    height: max(760px, calc(100dvh - 64px));
+    height: max(600px, calc(100dvh - 64px));
   }
 }
 
@@ -1703,25 +1697,27 @@
     visibility: hidden;
     pointer-events: none;
   }
+  /* Fixed to the window, so its top is the summary's top measured from there
+     (header 63 + 92 inside the instrument): below the tools row, not over it. */
   #kinetic-instrument[data-analysis-open="true"] ~ #ganzhi-inspector {
-    top: 92px;
+    top: 155px;
     right: 0;
-    bottom: 16px;
+    bottom: auto;
     left: auto;
     width: 380px;
-    max-height: none;
+    max-height: calc(100dvh - 171px);
     border: 0;
     border-radius: 0;
     padding-left: 38px;
+    /* Solid behind the text so wheel labels never mix with it; only the empty
+       left margin fades into the wheel. */
     background: linear-gradient(to left,
-      color-mix(in srgb, var(--field) 98%, transparent) 0%,
-      color-mix(in srgb, var(--field) 92%, transparent) 72%,
+      color-mix(in srgb, var(--field) 97%, transparent) calc(100% - 54px),
       transparent 100%);
-    background-image: none;
     box-shadow: none;
   }
   #kinetic-instrument[data-analysis-open="true"] ~ #ganzhi-inspector .ganzhi-inspector-head {
-    background: color-mix(in srgb, var(--field) 90%, transparent);
+    background: linear-gradient(to left, var(--field) calc(100% - 16px), transparent 100%);
   }
 
   /* Four Pillars is the persistent evidence rail in Tools, so its labels must
@@ -1732,6 +1728,13 @@
   #kinetic-instrument[data-analysis-open="true"] ~ #ganzhi-inspector[data-mode="pillar"] .ganzhi-structure-chip i,
   #kinetic-instrument[data-analysis-open="true"] ~ #ganzhi-inspector[data-mode="pillar"] .ganzhi-ten-god-row > small {
     font-size: 9px;
+  }
+
+  @media (max-width: 1100px) {
+    /* Here the panel reaches the centred date line, so it ends above it. */
+    #kinetic-instrument[data-analysis-open="true"] ~ #ganzhi-inspector {
+      max-height: calc(100dvh - 155px - 100px);
+    }
   }
 
   /* These rows duplicate the wheel/read-head or long-form documentation. They

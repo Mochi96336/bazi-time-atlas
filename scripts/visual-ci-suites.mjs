@@ -5,6 +5,7 @@ export const VISUAL_CI_SUITES = Object.freeze({
     "check-material-shader.mjs"
   ],
   home: [
+    "check-home-fits-window.mjs",
     "check-mobile-material-budget.mjs",
     "check-mobile-camera-lifecycle.mjs",
     "check-camera-history-navigation.mjs",
