@@ -148,7 +148,7 @@ function syncTargetClockQuery() {
       url.searchParams.delete("lon");
     }
   }
-  history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
 }
 
 function setTargetClockEnabledState() {

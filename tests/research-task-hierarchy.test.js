@@ -26,10 +26,10 @@ const astronomyStart = html.indexOf('id="research-astronomy"');
 const evidenceStart = html.indexOf('id="research-evidence"');
 const discrete = html.slice(discreteStart, astronomyStart);
 const astronomy = html.slice(astronomyStart, evidenceStart);
-const evidence = html.slice(evidenceStart);
-// Review 2026-11-21: the discrete tools and the other-Δ sandbox live in the lab.
 const labStart = html.indexOf('id="research-lab"');
-const lab = html.slice(labStart, discreteStart);
+const glossaryStart = html.indexOf('id="research-glossary"');
+const evidence = html.slice(evidenceStart, labStart);
+const lab = html.slice(labStart, glossaryStart);
 
 test("Research keeps three ordered evidence owners without task-card navigation", () => {
   // #500 navigation is an intentional LAST cascade layer. Moving the same
@@ -41,6 +41,7 @@ test("Research keeps three ordered evidence owners without task-card navigation"
   assert.ok(discreteStart >= 0);
   assert.ok(astronomyStart > discreteStart);
   assert.ok(evidenceStart > astronomyStart);
+  assert.ok(labStart > evidenceStart && glossaryStart > labStart);
   assert.doesNotMatch(html, /class="research-task-nav"/);
   // 2026-11-28: the research story moved to the home wheel (?view=research);
   // this page is its appendix, opened from there, with a plain table of contents.

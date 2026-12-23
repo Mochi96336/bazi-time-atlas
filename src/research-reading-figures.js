@@ -10,6 +10,7 @@
 // Pure presentation: the arithmetic is integer calendar maths and the ΔT
 // uncertainty comes from src/astronomy/deep-time-earth-rotation.js.
 import { futureDeltaTOneSigmaSeconds } from "./astronomy/deep-time-earth-rotation.js";
+import { resolveBirthPillars } from "./calendar/tyme-adapter.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 export const BASE = Object.freeze({ year: 2026, month: 9, day: 13 });
@@ -86,6 +87,139 @@ export function nextYearDayReturn(start = BASE) {
 }
 
 export const CYCLE_MILESTONES = Object.freeze([1200, 1980, 8000, 24000]);
+
+// The appendix samples 15:00 daily in September and October. The bounds of
+// the highlighted band are sample dates, not the exact instants of the Jie.
+export function seasonalReturnExample(year) {
+  const base = resolveBirthPillars({ ...BASE, hour: 15 }).pillars;
+  const monthDays = [];
+  const candidates = [];
+  const first = dayNumber(year, 9, 1);
+  const days = dayNumber(year, BASE.month, BASE.day) - dayNumber(BASE.year, BASE.month, BASE.day);
+  for (const [month, days] of [[9, 30], [10, 31]]) {
+    for (let day = 1; day <= days; day++) {
+      const { pillars } = resolveBirthPillars({ year, month, day, hour: 15 });
+      const offset = dayNumber(year, month, day) - first;
+      if (pillars.month.branch === base.month.branch) monthDays.push(offset);
+      if (pillars.day.name === base.day.name) {
+        const match = Object.keys(base).every(key => pillars[key].name === base[key].name);
+        candidates.push({ month, day, offset, monthPillar: pillars.month.name, match });
+      }
+    }
+  }
+  return { start: monthDays[0], end: monthDays.at(-1) + 1, candidates, days, phase: mod(days, 60) };
+}
+
+function bindCaseButtons(root, attribute, render) {
+  const buttons = [...root.querySelectorAll(`button[data-${attribute}]`)];
+  function select(button) {
+    for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
+    render(button.getAttribute(`data-${attribute}`));
+  }
+  for (const button of buttons) button.addEventListener("click", () => select(button));
+  select(buttons.find(button => button.getAttribute("aria-pressed") === "true") ?? buttons[0]);
+}
+
+function installAppendixExamples() {
+  const returns = document.querySelector("#research-return-intervals");
+  if (returns) {
+    const ruler = returns.querySelector(".appendix-return-ruler");
+    const track = returns.querySelector(".appendix-return-track");
+    const output = returns.querySelector("[data-return-result]");
+    const math = returns.querySelector("[data-return-math]");
+    const beforePin = returns.querySelector('[data-return-pin="before"]');
+    const afterPin = returns.querySelector('[data-return-pin="after"]');
+    const cache = new Map();
+    bindCaseButtons(returns, "return-year", value => {
+      const year = Number(value);
+      if (!cache.has(year)) cache.set(year, seasonalReturnExample(year));
+      const { start, end, candidates, days, phase } = cache.get(year);
+      const [{ month, day, monthPillar, match }] = candidates;
+      const first = dayNumber(year, 7, 1);
+      const span = dayNumber(year, 11, 1) - first;
+      const september = dayNumber(year, 9, 1) - first;
+      const baseline = dayNumber(year, BASE.month, BASE.day) - first;
+      const percent = offset => `${offset / span * 100}%`;
+      const dateAt = offset => {
+        const date = new Date(Date.UTC(year, BASE.month - 1, BASE.day + offset));
+        return `${date.getUTCMonth() + 1}/${date.getUTCDate()}`;
+      };
+      function placePin(pin, offset) {
+        pin.style.setProperty("--at", percent(baseline + offset + .5));
+        pin.textContent = dateAt(offset);
+      }
+      const forward = mod(-phase, 60);
+      track.style.setProperty("--window-start", percent(september + start));
+      track.style.setProperty("--window-width", percent(end - start));
+      ruler.style.setProperty("--baseline", percent(baseline + .5));
+      beforePin.hidden = phase === 0;
+      if (phase) placePin(beforePin, -phase);
+      placePin(afterPin, forward);
+      track.dataset.match = String(match);
+      math.textContent = days === 0
+        ? "2026 年的 9/13 就是比較的起點。"
+        : `同為 9/13，相差 ${fmt(days)} 天。日序每 60 天一輪，餘 ${phase} 格。`;
+      output.textContent = match
+        ? `${phase ? `往後 ${forward} 天到 ` : ""}${year} 年 ${month} 月 ${day} 日，庚寅日落在酉月，四柱都對上了。`
+        : `往前 ${phase} 天到 ${dateAt(-phase)}，往後 ${forward} 天到 ${dateAt(forward)}。兩個庚寅日都在酉月之外，${month} 月 ${day} 日的月柱已是 ${monthPillar}。`;
+      ruler.hidden = false;
+    });
+  }
+
+  const alignment = document.querySelector("#research-alignment-example");
+  if (alignment) {
+    const yearStep = CYCLE_MILESTONES[0] / 400;
+    const dayStep = CYCLE_MILESTONES[2] / 400;
+    const last = CYCLE_MILESTONES[3] / 400;
+    const percent = blocks => `${blocks / last * 100}%`;
+    const output = alignment.querySelector("[data-alignment-result]");
+    const rows = [["year", yearStep], ["day", dayStep]].map(([name, step]) => {
+      const track = alignment.querySelector(`[data-alignment-row="${name}"]`);
+      const marks = new Map();
+      for (let blocks = step; blocks <= last; blocks += step) {
+        const mark = document.createElement("i");
+        mark.style.setProperty("--at", percent(blocks));
+        track.append(mark);
+        marks.set(blocks, mark);
+      }
+      return marks;
+    });
+    bindCaseButtons(alignment, "alignment-blocks", value => {
+      const blocks = Number(value);
+      alignment.style.setProperty("--selected-block", percent(blocks));
+      for (const marks of rows) for (const [at, mark] of marks)
+        mark.classList.toggle("is-aligned", at === blocks);
+      const remainder = blocks % yearStep;
+      output.textContent = remainder
+        ? `${blocks} ÷ ${dayStep} 整除，日序已對齊。${blocks} ÷ ${yearStep} 餘 ${remainder}，年序還沒對上。`
+        : `${blocks} ÷ ${yearStep} 和 ${blocks} ÷ ${dayStep} 都整除。第一次同時對齊，${blocks} × 400 ＝ ${fmt(blocks * 400)} 年。`;
+    });
+  }
+
+  const rotation = document.querySelector("#research-rotation-boundary-case");
+  if (rotation) {
+    const output = rotation.querySelector("[data-rotation-case-result]");
+    const halfWidth = 20;
+    const percent = minutes => `${minutes / 240 * 100}%`;
+    const clock = minutes => {
+      const at = mod(minutes, 1440);
+      return `${String(Math.floor(at / 60)).padStart(2, "0")}:${String(at % 60).padStart(2, "0")}`;
+    };
+    bindCaseButtons(rotation, "rotation-near", value => {
+      rotation.dataset.near = value;
+      const distance = value === "true" ? 10 : 60;
+      const position = 120 - distance;
+      rotation.style.setProperty("--estimate", percent(position));
+      rotation.style.setProperty("--band-start", percent(position - halfWidth));
+      rotation.style.setProperty("--band-width", percent(halfWidth * 2));
+      const interval = boundary => `${clock(boundary - distance - halfWidth)}–${clock(boundary - distance + halfWidth)}`;
+      const hour = interval(15 * 60), day = interval(24 * 60);
+      output.textContent = value === "true"
+        ? `${hour} 跨過 15:00，未時與申時都是候選。${day} 也跨過午夜，日柱有兩個候選。`
+        : `${hour} 都在未時，${day} 也都在當天。兩條誤差帶各落在一格。`;
+    });
+  }
+}
 
 const RINGS = Object.freeze([
   { key: "year", name: "年柱", note: "60 年一圈 · 1 格＝1 年", cells: 60 },
@@ -459,7 +593,7 @@ function installRotationUncertainty() {
     const y = hours => pad.top + (1 - (Math.log10(Math.max(hours, 0.05)) - minLog) / (maxLog - minLog)) * (height - pad.top - pad.bottom);
     const bottom = height - pad.bottom;
 
-    // zones: above one double-hour the Hour pillar is undecidable; above one day the Day pillar too
+    // The shaded regions use the full width of a double-hour or a day.
     el("rect", { class: "rotation-zone rotation-zone-hour", x: pad.left, y: y(DAY_HOURS), width: width - pad.left - pad.right, height: y(SHICHEN_HOURS) - y(DAY_HOURS) }, svg);
     el("rect", { class: "rotation-zone rotation-zone-day", x: pad.left, y: pad.top, width: width - pad.left - pad.right, height: y(DAY_HOURS) - pad.top }, svg);
 
@@ -486,8 +620,8 @@ function installRotationUncertainty() {
     el("path", { class: "rotation-curve", d: line }, svg);
 
     const marks = [
-      [shichenYear, SHICHEN_HOURS, `約 ${shichenYear} 年：時柱定不了`],
-      [dayYear, DAY_HOURS, `約 ${dayYear} 年：日柱也定不了`]
+      [shichenYear, SHICHEN_HOURS, `約 ${shichenYear} 年：達到 2 小時`],
+      [dayYear, DAY_HOURS, `約 ${dayYear} 年：達到 1 天`]
     ];
     for (const [year, hours, label] of marks) {
       el("circle", { class: "rotation-mark", cx: x(year), cy: y(hours), r: 5 }, svg);
@@ -497,7 +631,7 @@ function installRotationUncertainty() {
     const endY = y(rotationRangeHours(ROTATION_END));
     el("circle", { class: "rotation-end", cx: x(ROTATION_END), cy: endY, r: 6 }, svg);
     const endLabel = el("text", { class: "rotation-mark-label strong", x: x(ROTATION_END) - 12, y: endY + 22, "text-anchor": "end" }, svg);
-    endLabel.textContent = `26026 年：±${endDays.toFixed(0)} 天`;
+    endLabel.textContent = `26,026 年：全寬約 ${(2 * endDays).toFixed(0)} 天`;
   };
 
   render();
@@ -530,7 +664,9 @@ function openLabToolsForHash() {
   try { target = document.querySelector(decodeURIComponent(location.hash)); } catch { return; }
   if (target && tools.contains(target) && target !== tools && !tools.open) {
     tools.open = true;
-    requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+    if (!Number.isFinite(history.state?.appendixScroll)) {
+      requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+    }
   }
 }
 
@@ -540,5 +676,6 @@ if (typeof document !== "undefined") {
   installCycleFan();
   installLabFan();
   installRotationUncertainty();
+  installAppendixExamples();
   relocateEvidenceSupport();
 }

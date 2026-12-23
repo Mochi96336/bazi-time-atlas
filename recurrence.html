@@ -11,6 +11,11 @@
   <link rel="stylesheet" href="./research-layout.css">
   <link rel="stylesheet" href="./navigation-workspace.css">
   <link rel="stylesheet" href="./research-sections.css" data-research-evidence-drilldown-styles="1" data-research-astronomy-drilldown-styles="1" data-research-discrete-density-styles="1" data-target-clock-styles="1">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  </style>
 </head>
 <body>
   <main class="recurrence-shell">
@@ -25,14 +30,315 @@
     <section class="recurrence-intro research-appendix-intro" aria-labelledby="research-appendix-title">
       <p class="research-appendix-back"><a href="./?view=research">← 回到研究</a></p>
       <h1 id="research-appendix-title">研究附錄：資料與方法</h1>
-      <p class="lede">研究頁用輪盤把結論講完了。這裡放細節：可以自己換時刻來算的實驗台，每一步的數字與圖表，還有模型的邊界與資料來源。</p>
-      <nav class="research-appendix-toc" aria-label="附錄目錄">
-        <a href="#research-lab">自己動手算</a>
-        <a href="#research-discrete">曆法：24,000 年怎麼來</a>
-        <a href="#research-astronomy">節氣：十二節提早多少</a>
-        <a href="#research-evidence">四柱：哪些柱算得準</a>
-        <a href="#research-glossary">名詞解釋</a>
-      </nav>
+      <p class="lede">以 2026 年 9 月 13 日下午 3 點為起點，順著曆法、節氣與地球自轉查每個數字怎麼來。虛線底線的名詞可以點開。</p>
+      <details class="research-appendix-directory">
+        <summary>查閱章節</summary>
+        <nav class="research-appendix-toc" aria-label="附錄目錄">
+          <a href="#research-return-intervals">60 年與 180 年</a>
+          <a href="#research-discrete">24,000 年怎麼算</a>
+          <a href="#research-astronomy">十二節怎麼比</a>
+          <a href="#research-evidence">四柱怎麼判</a>
+          <a href="#research-lab">換日期驗算</a>
+          <a href="#research-glossary">名詞解釋</a>
+        </nav>
+      </details>
+    </section>
+
+    <section id="research-return-intervals" class="research-appendix-case" aria-labelledby="research-return-title">
+      <h2 id="research-return-title">為什麼相隔 60 或 180 年？</h2>
+      <p>原例的<a class="research-term" href="#term-pillars">四柱</a>是 <strong>丙午、丁酉、庚寅、甲申</strong>。丙午年每 60 年出現一次，庚寅日每 60 天才出現一次。酉月只有約一個月，所以換到下一個丙午年，也要看庚寅日有沒有落在白露與寒露之間。</p>
+      <figure class="appendix-return-figure">
+        <figcaption class="appendix-return-pairs">
+          <span>2026 → 2206 <strong>隔 180 年</strong></span>
+          <span>2206 → 2266 <strong>隔 60 年</strong></span>
+        </figcaption>
+        <div class="appendix-case-controls" role="group" aria-label="比較年份">
+          <button type="button" data-return-year="2026" aria-pressed="false">2026<span>起點</span></button>
+          <button type="button" data-return-year="2086" aria-pressed="true">2086<span>差月柱</span></button>
+          <button type="button" data-return-year="2146" aria-pressed="false">2146<span>差月柱</span></button>
+          <button type="button" data-return-year="2206" aria-pressed="false">2206<span>對上</span></button>
+          <button type="button" data-return-year="2266" aria-pressed="false">2266<span>對上</span></button>
+        </div>
+        <div class="appendix-return-ruler" aria-hidden="true" hidden>
+          <div class="appendix-return-scale"><span>7/1</span><span>8/1</span><span>9/13</span><span>10/1</span><span>11/1</span></div>
+          <div class="appendix-return-track">
+            <span class="appendix-return-window">酉月</span>
+            <i class="appendix-return-baseline"></i>
+            <span class="appendix-return-pin" data-return-pin="before">8/29</span>
+            <span class="appendix-return-pin" data-return-pin="after">10/28</span>
+          </div>
+          <div class="appendix-return-key"><span>虛線 · 9/13</span><span>實線 · 庚寅日</span></div>
+        </div>
+        <div aria-live="polite">
+          <p class="appendix-return-math" data-return-math>同為 9/13，相差 21,915 天。日序每 60 天一輪，餘 15 格。</p>
+          <p class="appendix-case-result" data-return-result>往前 15 天是 8/29，往後 45 天是 10/28。兩個庚寅日都在酉月之外。</p>
+        </div>
+      </figure>
+      <p class="appendix-next">這個例子允許換日期，每天都取下午 3 點。下一節把日期固定在 9 月 13 日，比較的是另一種對齊。</p>
+    </section>
+
+    <section id="research-discrete" class="research-task research-task-primary" data-research-task="discrete" aria-labelledby="research-discrete-title">
+      <header class="research-task-head">
+        <div class="research-task-index">01</div>
+        <div><div class="eyebrow">年序／日序</div><h2 id="research-discrete-title">粗略週期從哪裡來？</h2></div>
+      </header>
+      <p class="research-plain-conclusion" data-plain-conclusion="01">固定 9 月 13 日，年柱與日柱的<a class="research-term" href="#term-ganzhi">干支</a>第一次一起對上是 1,980 年後。加上公曆的閏年排法，三圈第一次一起對上則是 24,000 年後。</p>
+
+      <figure id="research-cycle-fan" class="research-cycle-fan" data-default-years="1980" aria-labelledby="cycle-fan-title">
+        <figcaption><strong id="cycle-fan-title">三圈什麼時候一起回到起點？</strong><span>從 2026 年 9 月 13 日出發，按下面的年數看看。</span></figcaption>
+        <div class="cycle-fan-choices" role="group" aria-label="選擇經過的年數">
+          <button type="button" data-cycle-milestone="1200" aria-pressed="false"><strong>1,200 年</strong></button>
+          <button type="button" data-cycle-milestone="1980" aria-pressed="false"><strong>1,980 年</strong></button>
+          <button type="button" data-cycle-milestone="8000" aria-pressed="false"><strong>8,000 年</strong></button>
+          <button type="button" data-cycle-milestone="24000" aria-pressed="false"><strong>24,000 年</strong></button>
+        </div>
+        <div class="cycle-fan-stage"></div>
+        <p id="cycle-fan-sentence" class="cycle-fan-sentence" aria-live="polite">—</p>
+      </figure>
+      <p class="research-figure-howto" data-figure-howto="01">怎麼看：和首頁的圓盤一樣，中間的金色指針不動，三圈在它底下轉。指針下那一格就是經過那麼多年後走到的位置；金框那一格是起點。金框回到指針下，那一圈就「回來了」；紅色弧線是還差多少。每一圈的格子大小不同，單位寫在圖下。公曆圈代表季節位置。</p>
+
+      <div class="research-discrete-mechanism">
+        <p><strong>為什麼是 1,980 年？</strong>年柱 60 年一輪，所以經過的年數只要是 60 的倍數，年柱就回來。日柱 60 天一輪，要經過的天數剛好是 60 的倍數才行。從 2026 年 9 月 13 日算，兩個條件第一次同時成立是 1,980 年後（換一個起始日期，這個數字會不同）。</p>
+        <p><strong>把 400 年當一組。</strong>經過 1,980 年，還差 20 年才到下一個 400 年的倍數。年序每 3 組對上一次，也就是 1,200 年。每組有 146,097 天，除以 60 餘 57，日序要每 20 組才對上一次，也就是 8,000 年。</p>
+        <p class="discrete-derivation-rule"><strong>兩個條件要一起成立。</strong>組數必須同時是 3 和 20 的倍數，最少要 60 組，也就是 24,000 年。這是曆法上的<a class="research-term" href="#term-discrete">候選</a>。公曆用來<a class="research-term" href="#term-proxy">近似季節位置</a>，<a class="research-term" href="#term-jie">十二節</a>的時刻接著用天文模型比較。</p>
+        <figure id="research-alignment-example" class="appendix-alignment">
+          <figcaption>每組 400 年。兩列在哪一組第一次同時有點？</figcaption>
+          <div class="appendix-alignment-chart" aria-hidden="true">
+            <div class="appendix-alignment-row"><span>年序＋公曆</span><div class="appendix-alignment-track" data-alignment-row="year"></div></div>
+            <div class="appendix-alignment-row"><span>日序＋公曆</span><div class="appendix-alignment-track" data-alignment-row="day"></div></div>
+            <div class="appendix-alignment-row"><span>組數</span><div class="appendix-return-scale"><span>0</span><span>20</span><span>40</span><span>60</span></div></div>
+          </div>
+          <div class="appendix-case-controls" role="group" aria-label="檢查哪一組對齊">
+            <button type="button" data-alignment-blocks="20" aria-pressed="false">第 20 組</button>
+            <button type="button" data-alignment-blocks="40" aria-pressed="false">第 40 組</button>
+            <button type="button" data-alignment-blocks="60" aria-pressed="true">第 60 組</button>
+          </div>
+          <p class="appendix-case-result" data-alignment-result aria-live="polite">60 ÷ 3 和 60 ÷ 20 都整除。第一次同時對齊，60 × 400 ＝ 24,000 年。</p>
+        </figure>
+      </div>
+
+
+
+
+      <p class="discrete-to-astronomy">曆法說 24,000 年會對上。下一步：真正的節氣也回到原位了嗎？</p>
+
+    </section>
+
+    <section id="research-astronomy" class="research-task" data-research-task="astronomy" aria-labelledby="research-astronomy-title">
+      <header class="research-task-head">
+        <div class="research-task-index">02</div>
+        <div><div class="eyebrow">節界校驗</div><h2 id="research-astronomy-title">八字的節界回來了嗎？</h2></div>
+        <span class="research-task-relation">固定 24,000 年候選 → 12 節界校驗</span>
+      </header>
+      <p class="research-plain-conclusion" data-plain-conclusion="02">沒有。用深時間天文模型推算，24,000 年後十二個「節」（八字換月的時間點）全都提早了 10 到 14 天，沒有一個回到原位。</p>
+
+      <p class="research-case-transition" id="research-case-transition">比較的是 2026 年和 24,000 年後的 26026 年。</p>
+      <section id="seasonal-drift-evidence" class="seasonal-drift-evidence"
+        data-ready="false" data-mode="total" data-orbit-scale="exaggerated"
+        data-diagram-grammar="zero-line-proof"
+        tabindex="0" aria-labelledby="seasonal-drift-evidence-title">
+        <header class="seasonal-drift-evidence-head">
+          <div class="seasonal-drift-evidence-copy">
+            <div class="eyebrow">主線案例 · 固定 2026 → 26026</div>
+            <h3 id="seasonal-drift-evidence-title">24,000 年後，年界與月界還在原位嗎？</h3>
+          </div>
+        </header>
+
+        <div class="seasonal-drift-summary" aria-live="polite">
+          <div class="seasonal-drift-stat verdict">
+            <span>先看結論 · 八字節界</span>
+            <strong><b id="seasonal-drift-jie-count">12 / 12</b> 在模型中全部提前</strong>
+            <small><b id="seasonal-drift-jie-range">模型值提前 10.235–14.177 天</b> · 相對固定年差均未回到零</small>
+          </div>
+          <div class="seasonal-drift-stat cursor">
+            <span>目前游標</span>
+            <strong><i id="seasonal-drift-selected-name">立春</i> · <b id="seasonal-drift-selected-longitude">315°</b></strong>
+            <small class="total-only">這一刻：<b id="seasonal-drift-selected-total-human">—</b></small>
+            <small class="split-only">完整差異 <b id="seasonal-drift-selected-total">—</b> · 去平均後 <b id="seasonal-drift-selected-shape">—</b></small>
+            <small id="seasonal-drift-selected-bazi">—</small>
+          </div>
+        </div>
+
+        <section class="seasonal-boundary-proof" aria-labelledby="seasonal-boundary-proof-title">
+          <header class="seasonal-boundary-proof-head">
+            <div>
+              <strong id="seasonal-boundary-proof-title">十二個節，各提早幾天？</strong>
+              <span>0 天＝同一個節恰好相隔 24,000 個公曆年</span>
+            </div>
+            <label class="seasonal-boundary-keyboard" for="seasonal-boundary-select"><span>選一個節</span><select id="seasonal-boundary-select" aria-label="選擇十二個八字節界，更新圖表與研究時間"><option value="">自訂黃經 · 非十二節</option></select></label>
+          </header>
+          <svg id="seasonal-boundary-proof-svg" class="seasonal-drift-svg" role="img"
+            aria-label="十二個八字節界相對零天重合基準的提前量；全部提前約十至十四天"></svg>
+          <p id="seasonal-boundary-reading" class="appendix-boundary-reading" aria-live="polite">立春比零線基準早約 10.9 天。</p>
+        </section>
+        <p class="research-figure-howto" data-figure-howto="02">先選立春。零線代表兩次立春恰好相隔 24,000 個公曆年。模型估計立春比這個基準早約 10.9 天。每條線用同樣的方法比較一個<a class="research-term" href="#term-jie">節</a>，可點圖上的線或用選單換一個節。</p>
+        <p class="research-model-scope" id="seasonal-drift-method">算法：同一個節在 26026 年和 2026 年的到達時刻（TT，均勻流動的天文時間）相減，再扣掉整整 24,000 個公曆年（8,765,820 天）。數字來自深時間天文研究模型，26026 年的框架還沒有獨立驗證，所以是模型推算，不是實測。</p>
+
+        <figure id="research-drift-accumulation" class="research-drift-accumulation" aria-labelledby="research-drift-accumulation-title">
+          <figcaption>
+            <strong id="research-drift-accumulation-title">偏移是慢慢累積出來的</strong>
+            <span id="research-drift-accumulation-sentence">立春的時刻，和「同一個公曆日期」比，隨著年數拉長慢慢錯開。</span>
+          </figcaption>
+          <svg id="research-drift-accumulation-svg" viewBox="0 0 720 300" role="img" aria-labelledby="research-drift-accumulation-title research-drift-accumulation-sentence"></svg>
+          <p class="research-drift-accumulation-note">只有這四個年份有真實天文資料；點之間的虛線只是幫助閱讀，不代表中間年份的實際數值。</p>
+        </figure>
+
+        <div id="seasonal-drift-orbit-details" class="seasonal-drift-orbit-details research-why-figure">
+        <div class="seasonal-drift-orbit-panel seasonal-drift-orbit-explainer">
+          <div class="seasonal-drift-orbit-head">
+            <div>
+              <strong>為什麼會提早？</strong>
+              <p>圖的中心是太陽，每條射線是一個節的方向，兩個年代都一樣。但地球軌道的形狀和方向會慢慢改變（虛線是 2026 年，實線是 26026 年），走到同一個方向的日子也跟著變。外圈把「早到幾天」畫成角度：圓點離刻度越遠，提早越多。</p>
+              <small>軌道偏心率 <b id="seasonal-drift-orbit-base-e">—</b> → <b id="seasonal-drift-orbit-target-e">—</b>（數字越小越接近正圓）</small>
+            </div>
+            <div class="seasonal-drift-orbit-tools">
+              <small>虛線 2026<br>實線 26026</small>
+              <button type="button" id="seasonal-drift-orbit-scale" aria-pressed="true"><span id="seasonal-drift-scale-label">示意放大 ×10</span></button>
+            </div>
+          </div>
+          <svg id="seasonal-drift-orbit" class="seasonal-drift-svg" role="img"
+            aria-label="2026 與 26026 等效橢圓、十二個八字節界與到達時間相位外圈；外圈是時間相位，不是第二個物理地球位置"></svg>
+          <p class="seasonal-orbit-explainer-note">外圈不是第二顆地球，只是把提早的天數換成角度。可以拖動圖選一個位置。</p>
+        </div>
+        </div>
+
+        <details id="seasonal-drift-decomposition" class="seasonal-drift-decomposition">
+          <summary>
+            <span>深入：為什麼不是固定提前 12 天？</span>
+            <strong>全年曲線 · 共同位移 ＋ 年內起伏</strong>
+          </summary>
+          <div class="seasonal-drift-decomposition-body">
+            <p>主圖已經用十二個節界判定「沒有回到 0」。這裡才展開 360 個黃經位置：先看整條季節時間線共同提前，再扣掉平均，只留下不同黃經之間約 4 天的年內形狀差異。</p>
+            <small class="seasonal-drift-decomposition-note">完整偏移仍以 26026 相對固定推進 24,000 個公曆年計算；去平均視圖只解釋各節為何不會剛好提前同一個天數，不能拿來判斷節界是否重合。</small>
+            <div class="seasonal-drift-controls" role="group" aria-label="節氣漂移深入閱讀模式">
+              <button type="button" data-seasonal-drift-mode="total" aria-pressed="true">看完整節界偏移</button>
+              <button type="button" data-seasonal-drift-mode="split" aria-pressed="false">扣除平均，看年內起伏</button>
+            </div>
+            <div class="seasonal-drift-decomposition-metrics">
+              <div class="seasonal-drift-stat phase">
+                <span>全年共同位移</span>
+                <strong id="seasonal-drift-phase-value">—</strong>
+                <small>360 個黃經位置的平均</small>
+              </div>
+              <div class="seasonal-drift-stat shape">
+                <span>去平均後的年內起伏</span>
+                <strong id="seasonal-drift-shape-span">—</strong>
+                <small>全年最大－最小</small>
+              </div>
+            </div>
+            <div class="seasonal-drift-plot seasonal-drift-plot-detail">
+              <svg id="seasonal-drift-curve" class="seasonal-drift-svg" role="img"
+                aria-label="2026 到 26026 全年 360 個太陽黃經的 Gregorian 相位漂移；可拖曳選擇黃經"></svg>
+              <div class="seasonal-drift-scrub-row">
+                <span>冬至</span>
+                <input id="seasonal-drift-scrub" type="range" min="0" max="359" step="1" value="45"
+                  aria-label="沿全年太陽黃經選擇位置">
+                <span>→ 冬至</span>
+              </div>
+            </div>
+          </div>
+        </details>
+        <p class="seasonal-drift-evidence-note">十二個節都沒有回到 0 天，所以 24,000 年不能直接當成八字的週期。那四柱裡哪些還算得出來？</p>
+
+
+      </section>
+
+
+      <details id="near-recurrence-disclosure" class="research-extension near-recurrence-disclosure">
+        <summary><span>延伸：更長的時間呢？</span><small>用快速近似模型比較 24,000 年的 41 個整數倍</small></summary>
+      <section id="near-recurrence-detail" class="near-search-panel" aria-label="長時間回歸搜尋，Berger 快速近似模型">
+        <div class="near-search-head">
+          <div class="near-search-copy">
+            <strong>長時間回歸搜尋</strong>
+            <small>24,000 年整數倍 · 季節形狀最大值 → RMS · 近似 ≠ 真正週期</small>
+          </div>
+          <div class="near-stat"><span>候選數</span><strong id="near-candidate-count">—</strong><small id="near-search-horizon">—</small></div>
+          <div class="near-stat best"><span>搜尋最佳</span><strong id="near-best-delta">—</strong><small>24,000 年整數倍</small></div>
+          <div class="near-stat"><span>搜尋最佳殘差</span><strong id="near-best-residual">—</strong><small>最大絕對值 / RMS</small></div>
+        </div>
+        <p class="near-search-scope">只比較 Berger 1978 快速近似模型下的季節形狀殘差，候選為 +24,000 年的整數倍；這不是完整節界回歸，也不是獨立驗證的深時間天文預測。</p>
+        <div class="near-search-body">
+          <figure class="near-chart-figure">
+            <div class="near-chart-meta">
+              <strong>十二節最大形狀殘差 <span>· 小時</span></strong>
+              <small>越靠近 0，越接近基準年的季節形狀</small>
+            </div>
+            <svg id="near-recurrence-chart" viewBox="0 0 1000 220" role="group" aria-label="41 個離散候選的形狀殘差；縱軸小時，橫軸距基準年的千年數；各點可選取"></svg>
+            <figcaption>橫軸：距基準的 Δ 年數（千年） · 每點相隔 24,000 年</figcaption>
+          </figure>
+          <div id="near-recurrence-ranking" class="near-ranking" aria-label="最佳近回歸候選排名，可選取帶入 Δ"></div>
+        </div>
+        <p class="near-search-scope" id="near-search-lab-link" hidden><span role="status"></span> <a href="#recurrence-instrument">到實驗台查看 →</a></p>
+      </section>
+      </details>
+    </section>
+
+    <section id="research-evidence" class="research-task" data-research-task="evidence" aria-labelledby="research-evidence-title">
+      <header class="research-task-head">
+        <div class="research-task-index">03</div>
+        <div><div class="eyebrow">四柱結論</div><h2 id="research-evidence-title">對八字意味著什麼？</h2></div>
+        <span class="research-task-relation">12 / 12 節界位移 → 四柱可判範圍</span>
+      </header>
+      <p class="research-plain-conclusion" data-plain-conclusion="03">前一節比較同一個節相對公曆基準提早多少。這裡固定同一個<a class="research-term" href="#term-longitude">太陽黃經</a>，看年柱與月柱能否對上。要判定日柱和時柱，還需要知道當時地球轉到哪裡。</p>
+
+      <figure id="research-rotation-uncertainty" class="research-rotation-uncertainty" aria-labelledby="rotation-uncertainty-title">
+        <figcaption><strong id="rotation-uncertainty-title">地球自轉的誤差，越往後越大</strong><span>日柱看地球轉了幾圈，時柱看轉到哪一刻。地球自轉會慢慢變慢，而且變慢的速度沒辦法精確預測。</span></figcaption>
+        <svg role="img" aria-label="地球自轉時間的誤差範圍隨年代變寬，先寬過一個時辰，再寬過一天"></svg>
+        <p class="research-figure-howto" data-figure-howto="03-rotation">縱軸是誤差帶的全寬（2σ）。模型估計全寬約在 <b data-rotation-year="shichen">—</b> 年達到一個時辰，約在 <b data-rotation-year="day">—</b> 年達到一天。到 26,026 年，模型給出的<a class="research-term" href="#term-sigma">誤差半寬</a>是 <b data-rotation-end>—</b>。某一柱有幾個候選，還要看誤差帶有沒有跨過換柱界線。</p>
+      </figure>
+
+      <figure id="research-rotation-boundary-case" class="appendix-return-figure appendix-rotation-example" data-near="false">
+        <figcaption>從天文時刻到柱位，誤差在哪裡影響判定？</figcaption>
+        <ol class="glossary-time-flow appendix-time-flow">
+          <li><strong>TT</strong><span>推算節氣時刻</span></li>
+          <li><strong>減去 ΔT</strong><span>ΔT 有估計誤差</span></li>
+          <li><strong>UT1</strong><span>換算當地時刻</span></li>
+        </ol>
+        <p>直線是換算後的估計時刻，色帶示意 ±20 分鐘。日柱以 00:00 換日為例。</p>
+        <div class="appendix-case-controls" role="group" aria-label="比較誤差帶位置">
+          <button type="button" data-rotation-near="false" aria-pressed="true">距界線 1 小時</button>
+          <button type="button" data-rotation-near="true" aria-pressed="false">距界線 10 分鐘</button>
+        </div>
+        <div class="appendix-rotation-ruler" aria-hidden="true">
+          <div class="appendix-return-scale"><span>13:00</span><span>15:00</span><span>17:00</span></div>
+          <div class="appendix-rotation-track"><span>未時</span><span>申時</span><i></i><b></b></div>
+        </div>
+        <div class="appendix-rotation-ruler" aria-hidden="true">
+          <div class="appendix-return-scale"><span>22:00</span><span>00:00</span><span>02:00</span></div>
+          <div class="appendix-rotation-track"><span>當天</span><span>隔天</span><i></i><b></b></div>
+        </div>
+        <p class="appendix-case-result" data-rotation-case-result aria-live="polite">13:40–14:20 都在未時，22:40–23:20 也都在當天。兩條誤差帶各落在一格。</p>
+      </figure>
+
+      <section id="four-pillar-determinacy" class="determinacy-panel" data-ready="false" data-diagram-grammar="pillar-verdict" aria-label="固定加二萬四千年、目前選定太陽黃經的四柱可判定範圍">
+        <div class="determinacy-verdict">
+          <span>固定 +24,000 公曆年 · 深時間研究模型（尚未獨立驗證）</span>
+          <strong>模型內：並非固定時間下的精確節界回歸</strong>
+          <small>同一太陽黃經下年／月可依條件回同柱；但模型中固定推進 +24,000 公曆年並未讓十二節界時間重合。日／時仍未能判定，不能把模型結果當成經獨立驗證的完整四柱週期反證。</small>
+        </div>
+        <div class="determinacy-head">
+          <strong class="determinacy-label">四柱可判範圍</strong>
+          <div class="determinacy-scope"><span>固定 +24,000 · 同一太陽黃經</span><strong id="determinacy-scope-value">等待研究時間狀態</strong></div>
+        </div>
+        <div class="determinacy-grid">
+          <article class="determinacy-card" data-determinacy-pillar="year" data-status="pending" data-resolved="false"><header><span>年</span><strong>年柱</strong></header><div class="determinacy-status">—</div><p>—</p></article>
+          <article class="determinacy-card" data-determinacy-pillar="month" data-status="pending" data-resolved="false"><header><span>月</span><strong>月柱</strong></header><div class="determinacy-status">—</div><p>—</p></article>
+          <article class="determinacy-card" data-determinacy-pillar="day" data-status="pending" data-resolved="false"><header><span>日</span><strong>日柱</strong></header><div class="determinacy-status">—</div><p>—</p></article>
+          <article class="determinacy-card" data-determinacy-pillar="hour" data-status="pending" data-resolved="false"><header><span>時</span><strong>時柱</strong></header><div class="determinacy-status">—</div><p>—</p></article>
+        </div>
+        <p class="research-figure-howto" data-figure-howto="03">怎麼看：左邊兩柱只看太陽走到哪，所以能算出來；右邊兩柱還要知道地球轉到哪一刻，24,000 年後這一點算不準。</p>
+        <div class="determinacy-foot"><strong>判定邊界：</strong> <span id="determinacy-footnote">—</span></div>
+      </section>
+
+      <div id="research-evidence-why" class="research-evidence-why"></div>
+
+
+      <details class="model-boundary research-evidence-appendix">
+        <summary>模型邊界與來源</summary>
+        <p><strong>曆法。</strong>把現行公曆閏年規則延伸到比較年份，用整數餘數找出三圈同時對齊的年數。</p>
+        <p><strong>節氣。</strong>26,026 年的主案例用多體天文模型推算指定太陽黃經的到達時刻，再和公曆日期基準比較。目標年份的參考框架尚待獨立驗證。長時間搜尋另用 André Berger（1978）的軌道近似，先對齊春分，再比其餘節的剩餘差。</p>
+        <p><strong>地球自轉。</strong><a class="research-term" href="#term-tt-ut1">TT 與 UT1</a> 的換算帶有外推誤差。遠未來的 UTC、民用時區與完整四柱仍需另外判定。</p>
+      </details>
     </section>
 
     <section id="research-lab" class="research-task research-task-primary research-lab" data-research-task="lab" aria-labelledby="research-lab-title">
@@ -40,7 +346,7 @@
         <div class="research-task-index">↻</div>
         <div><div class="eyebrow">實驗台</div><h2 id="research-lab-title">自己動手算</h2></div>
       </header>
-      <p class="research-lab-lede">下面三段用到的數字，都可以在這裡自己驗算：換起始日期、拖動年數，看三個循環各走到哪裡。</p>
+      <p class="research-lab-lede">換起始日期、拖動年數，重算年序、日序與公曆閏年排法的對齊年數。</p>
       <figure id="research-lab-fan" class="research-lab-fan" aria-labelledby="lab-fan-title">
         <figcaption><strong id="lab-fan-title">換一個起點，三圈怎麼走？</strong><span>選起始日期和經過的年數，或直接按下面「一起回來」的年數。比較的都是同月同日。</span></figcaption>
         <div class="lab-fan-controls">
@@ -371,247 +677,123 @@
       </details>
     </section>
 
-    <section id="research-discrete" class="research-task research-task-primary" data-research-task="discrete" aria-labelledby="research-discrete-title">
-      <header class="research-task-head">
-        <div class="research-task-index">01</div>
-        <div><div class="eyebrow">年序／日序</div><h2 id="research-discrete-title">粗略週期從哪裡來？</h2></div>
-      </header>
-      <p class="research-plain-conclusion" data-plain-conclusion="01">年柱和日柱大約 1,980 年後會一起回到同樣的<a class="research-term" href="#term-ganzhi">干支</a>（確切年數依日期而定）；但要連「季節位置」也一起對上，得等到 24,000 年。這個數字只是用曆法算出來的<a class="research-term" href="#term-discrete">候選</a>。</p>
-
-      <figure id="research-cycle-fan" class="research-cycle-fan" data-default-years="1980" aria-labelledby="cycle-fan-title">
-        <figcaption><strong id="cycle-fan-title">三圈什麼時候一起回到起點？</strong><span>從 2026 年 9 月 13 日出發，按下面的年數看看。</span></figcaption>
-        <div class="cycle-fan-choices" role="group" aria-label="選擇經過的年數">
-          <button type="button" data-cycle-milestone="1200" aria-pressed="false"><strong>1,200 年</strong></button>
-          <button type="button" data-cycle-milestone="1980" aria-pressed="false"><strong>1,980 年</strong></button>
-          <button type="button" data-cycle-milestone="8000" aria-pressed="false"><strong>8,000 年</strong></button>
-          <button type="button" data-cycle-milestone="24000" aria-pressed="false"><strong>24,000 年</strong></button>
-        </div>
-        <div class="cycle-fan-stage"></div>
-        <p id="cycle-fan-sentence" class="cycle-fan-sentence" aria-live="polite">—</p>
-      </figure>
-      <p class="research-figure-howto" data-figure-howto="01">怎麼看：和首頁的圓盤一樣，中間的金色指針不動，三圈在它底下轉。指針下那一格就是經過那麼多年後走到的位置；金框那一格是起點。金框回到指針下，那一圈就「回來了」；紅色弧線是還差多少。每一圈的格子大小不同，單位寫在圖下。公曆圈代表季節位置。</p>
-
-      <div class="research-discrete-mechanism">
-        <p><strong>為什麼是 1,980 年？</strong>年柱 60 年一輪，所以經過的年數只要是 60 的倍數，年柱就回來。日柱 60 天一輪，要經過的天數剛好是 60 的倍數才行。從 2026 年 9 月 13 日算，兩個條件第一次同時成立是 1,980 年後（換一個起始日期，這個數字會不同）。</p>
-        <p><strong>為什麼還要更久？</strong>公曆的閏年規則每 400 年循環一次，它決定日期和季節怎麼對應。1,980 不是 400 的倍數，所以季節位置還沒回來。年柱加公曆要 1,200 年，也就是 60 和 400 的最小公倍數。日柱加公曆要 8,000 年：400 年共有 146,097 天，除以 60 餘 57，要累積 20 個 400 年，天數才剛好被 60 整除。</p>
-        <p class="discrete-derivation-rule"><strong>所以是 24,000 年。</strong>要三個一起回來，取 1,200 和 8,000 的最小公倍數，就是 24,000 年。但這只是用曆法算出來的<a class="research-term" href="#term-discrete">候選</a>：公曆只是季節的<a class="research-term" href="#term-proxy">代理</a>，真正的<a class="research-term" href="#term-jie">十二節</a>要到 02 再檢查。</p>
-      </div>
-
-
-
-
-      <p class="discrete-to-astronomy">曆法說 24,000 年會對上。下一步：真正的節氣也回到原位了嗎？</p>
-
-    </section>
-
-    <section id="research-astronomy" class="research-task" data-research-task="astronomy" aria-labelledby="research-astronomy-title">
-      <header class="research-task-head">
-        <div class="research-task-index">02</div>
-        <div><div class="eyebrow">節界校驗</div><h2 id="research-astronomy-title">八字的節界回來了嗎？</h2></div>
-        <span class="research-task-relation">固定 24,000 年候選 → 12 節界校驗</span>
-      </header>
-      <p class="research-plain-conclusion" data-plain-conclusion="02">沒有。用深時間天文模型推算，24,000 年後十二個「節」（八字換月的時間點）全都提早了 10 到 14 天，沒有一個回到原位。</p>
-
-      <p class="research-case-transition" id="research-case-transition">比較的是 2026 年和 24,000 年後的 26026 年。</p>
-      <section id="seasonal-drift-evidence" class="seasonal-drift-evidence"
-        data-ready="false" data-mode="total" data-orbit-scale="exaggerated"
-        data-diagram-grammar="zero-line-proof"
-        tabindex="0" aria-labelledby="seasonal-drift-evidence-title">
-        <header class="seasonal-drift-evidence-head">
-          <div class="seasonal-drift-evidence-copy">
-            <div class="eyebrow">主線案例 · 固定 2026 → 26026</div>
-            <h3 id="seasonal-drift-evidence-title">24,000 年後，年界與月界還在原位嗎？</h3>
-          </div>
-        </header>
-
-        <div class="seasonal-drift-summary" aria-live="polite">
-          <div class="seasonal-drift-stat verdict">
-            <span>先看結論 · 八字節界</span>
-            <strong><b id="seasonal-drift-jie-count">12 / 12</b> 在模型中全部提前</strong>
-            <small><b id="seasonal-drift-jie-range">模型值提前 10.235–14.177 天</b> · 相對固定年差均未回到零</small>
-          </div>
-          <div class="seasonal-drift-stat cursor">
-            <span>目前游標</span>
-            <strong><i id="seasonal-drift-selected-name">立春</i> · <b id="seasonal-drift-selected-longitude">315°</b></strong>
-            <small class="total-only">這一刻：<b id="seasonal-drift-selected-total-human">—</b></small>
-            <small class="split-only">完整差異 <b id="seasonal-drift-selected-total">—</b> · 去平均後 <b id="seasonal-drift-selected-shape">—</b></small>
-            <small id="seasonal-drift-selected-bazi">—</small>
-          </div>
-        </div>
-
-        
-        <section class="seasonal-boundary-proof" aria-labelledby="seasonal-boundary-proof-title">
-          <header class="seasonal-boundary-proof-head">
-            <div>
-              <strong id="seasonal-boundary-proof-title">十二個節，各提早幾天？</strong>
-              <span>0 天＝回到原位，線越長提早越多</span>
-            </div>
-            <label class="seasonal-boundary-keyboard" for="seasonal-boundary-select"><span>選一個節</span><select id="seasonal-boundary-select" aria-label="選擇十二個八字節界，更新圖表與研究時間"><option value="">自訂黃經 · 非十二節</option></select></label>
-          </header>
-          <svg id="seasonal-boundary-proof-svg" class="seasonal-drift-svg" role="img"
-            aria-label="十二個八字節界相對零天重合基準的提前量；全部提前約十至十四天"></svg>
-        </section>
-        <p class="research-figure-howto" data-figure-howto="02">怎麼看：每一根線是一個「節」。0 天那條線代表回到原位；線越長，代表比 24,000 年前提早越多天。點任一根，可看那個節的數字。</p>
-        <p class="research-model-scope" id="seasonal-drift-method">算法：同一個節在 26026 年和 2026 年的到達時刻（TT，均勻流動的天文時間）相減，再扣掉整整 24,000 個公曆年（8,765,820 天）。數字來自深時間天文研究模型，26026 年的框架還沒有獨立驗證，所以是模型推算，不是實測。</p>
-
-        <figure id="research-drift-accumulation" class="research-drift-accumulation" aria-labelledby="research-drift-accumulation-title">
-          <figcaption>
-            <strong id="research-drift-accumulation-title">偏移是慢慢累積出來的</strong>
-            <span id="research-drift-accumulation-sentence">立春的時刻，和「同一個公曆日期」比，隨著年數拉長慢慢錯開。</span>
-          </figcaption>
-          <svg id="research-drift-accumulation-svg" viewBox="0 0 720 300" role="img" aria-labelledby="research-drift-accumulation-title research-drift-accumulation-sentence"></svg>
-          <p class="research-drift-accumulation-note">只有這四個年份有真實天文資料；點之間的虛線只是幫助閱讀，不代表中間年份的實際數值。</p>
-        </figure>
-
-        <div id="seasonal-drift-orbit-details" class="seasonal-drift-orbit-details research-why-figure">
-        <div class="seasonal-drift-orbit-panel seasonal-drift-orbit-explainer">
-          <div class="seasonal-drift-orbit-head">
-            <div>
-              <strong>為什麼會提早？</strong>
-              <p>圖的中心是太陽，每條射線是一個節的方向，兩個年代都一樣。但地球軌道的形狀和方向會慢慢改變（虛線是 2026 年，實線是 26026 年），走到同一個方向的日子也跟著變。外圈把「早到幾天」畫成角度：圓點離刻度越遠，提早越多。</p>
-              <small>軌道偏心率 <b id="seasonal-drift-orbit-base-e">—</b> → <b id="seasonal-drift-orbit-target-e">—</b>（數字越小越接近正圓）</small>
-            </div>
-            <div class="seasonal-drift-orbit-tools">
-              <small>虛線 2026<br>實線 26026</small>
-              <button type="button" id="seasonal-drift-orbit-scale" aria-pressed="true"><span id="seasonal-drift-scale-label">示意放大 ×10</span></button>
-            </div>
-          </div>
-          <svg id="seasonal-drift-orbit" class="seasonal-drift-svg" role="img"
-            aria-label="2026 與 26026 等效橢圓、十二個八字節界與到達時間相位外圈；外圈是時間相位，不是第二個物理地球位置"></svg>
-          <p class="seasonal-orbit-explainer-note">外圈不是第二顆地球，只是把提早的天數換成角度。可以拖動圖選一個位置。</p>
-        </div>
-        </div>
-
-        <details id="seasonal-drift-decomposition" class="seasonal-drift-decomposition">
-          <summary>
-            <span>深入：為什麼不是固定提前 12 天？</span>
-            <strong>全年曲線 · 共同位移 ＋ 年內起伏</strong>
-          </summary>
-          <div class="seasonal-drift-decomposition-body">
-            <p>主圖已經用十二個節界判定「沒有回到 0」。這裡才展開 360 個黃經位置：先看整條季節時間線共同提前，再扣掉平均，只留下不同黃經之間約 4 天的年內形狀差異。</p>
-            <small class="seasonal-drift-decomposition-note">完整偏移仍以 26026 相對固定推進 24,000 個公曆年計算；去平均視圖只解釋各節為何不會剛好提前同一個天數，不能拿來判斷節界是否重合。</small>
-            <div class="seasonal-drift-controls" role="group" aria-label="節氣漂移深入閱讀模式">
-              <button type="button" data-seasonal-drift-mode="total" aria-pressed="true">看完整節界偏移</button>
-              <button type="button" data-seasonal-drift-mode="split" aria-pressed="false">扣除平均，看年內起伏</button>
-            </div>
-            <div class="seasonal-drift-decomposition-metrics">
-              <div class="seasonal-drift-stat phase">
-                <span>全年共同位移</span>
-                <strong id="seasonal-drift-phase-value">—</strong>
-                <small>360 個黃經位置的平均</small>
-              </div>
-              <div class="seasonal-drift-stat shape">
-                <span>去平均後的年內起伏</span>
-                <strong id="seasonal-drift-shape-span">—</strong>
-                <small>全年最大－最小</small>
-              </div>
-            </div>
-            <div class="seasonal-drift-plot seasonal-drift-plot-detail">
-              <svg id="seasonal-drift-curve" class="seasonal-drift-svg" role="img"
-                aria-label="2026 到 26026 全年 360 個太陽黃經的 Gregorian 相位漂移；可拖曳選擇黃經"></svg>
-              <div class="seasonal-drift-scrub-row">
-                <span>冬至</span>
-                <input id="seasonal-drift-scrub" type="range" min="0" max="359" step="1" value="45"
-                  aria-label="沿全年太陽黃經選擇位置">
-                <span>→ 冬至</span>
-              </div>
-            </div>
-          </div>
-        </details>
-        <p class="seasonal-drift-evidence-note">十二個節都沒有回到 0 天，所以 24,000 年不能直接當成八字的週期。那四柱裡哪些還算得出來？</p>
-
-
-      </section>
-
-
-      <details id="near-recurrence-disclosure" class="research-extension near-recurrence-disclosure">
-        <summary><span>延伸：更長的時間呢？</span><small>用快速近似模型比較 24,000 年的 41 個整數倍</small></summary>
-      <section id="near-recurrence-detail" class="near-search-panel" aria-label="長時間回歸搜尋，Berger 快速近似模型">
-        <div class="near-search-head">
-          <div class="near-search-copy">
-            <strong>長時間回歸搜尋</strong>
-            <small>24,000 年整數倍 · 季節形狀最大值 → RMS · 近似 ≠ 真正週期</small>
-          </div>
-          <div class="near-stat"><span>候選數</span><strong id="near-candidate-count">—</strong><small id="near-search-horizon">—</small></div>
-          <div class="near-stat best"><span>搜尋最佳</span><strong id="near-best-delta">—</strong><small>24,000 年整數倍</small></div>
-          <div class="near-stat"><span>搜尋最佳殘差</span><strong id="near-best-residual">—</strong><small>最大絕對值 / RMS</small></div>
-        </div>
-        <p class="near-search-scope">只比較 Berger 1978 快速近似模型下的季節形狀殘差，候選為 +24,000 年的整數倍；這不是完整節界回歸，也不是獨立驗證的深時間天文預測。</p>
-        <div class="near-search-body">
-          <figure class="near-chart-figure">
-            <div class="near-chart-meta">
-              <strong>十二節最大形狀殘差 <span>· 小時</span></strong>
-              <small>越靠近 0，越接近基準年的季節形狀</small>
-            </div>
-            <svg id="near-recurrence-chart" viewBox="0 0 1000 220" role="group" aria-label="41 個離散候選的形狀殘差；縱軸小時，橫軸距基準年的千年數；各點可選取"></svg>
-            <figcaption>橫軸：距基準的 Δ 年數（千年） · 每點相隔 24,000 年</figcaption>
-          </figure>
-          <div id="near-recurrence-ranking" class="near-ranking" aria-label="最佳近回歸候選排名，可選取帶入 Δ"></div>
-        </div>
-      </section>
-      </details>
-    </section>
-
-    <section id="research-evidence" class="research-task" data-research-task="evidence" aria-labelledby="research-evidence-title">
-      <header class="research-task-head">
-        <div class="research-task-index">03</div>
-        <div><div class="eyebrow">四柱結論</div><h2 id="research-evidence-title">對八字意味著什麼？</h2></div>
-        <span class="research-task-relation">12 / 12 節界位移 → 四柱可判範圍</span>
-      </header>
-      <p class="research-plain-conclusion" data-plain-conclusion="03">在太陽走到同一個位置（<a class="research-term" href="#term-longitude">太陽黃經</a>相同）時，年柱和月柱可以跟現在相同；但日柱和時柱沒辦法確定。所以 24,000 年不能當作四柱完整重複的週期。</p>
-
-      <figure id="research-rotation-uncertainty" class="research-rotation-uncertainty" aria-labelledby="rotation-uncertainty-title">
-        <figcaption><strong id="rotation-uncertainty-title">地球自轉的誤差，越往後越大</strong><span>日柱看地球轉了幾圈，時柱看轉到哪一刻。地球自轉會慢慢變慢，而且變慢的速度沒辦法精確預測。</span></figcaption>
-        <svg role="img" aria-label="地球自轉時間的誤差範圍隨年代變寬，先寬過一個時辰，再寬過一天"></svg>
-        <p class="research-figure-howto" data-figure-howto="03-rotation">怎麼看：曲線是推算的誤差範圍有多寬（1σ，約 68% 的把握）。寬過一個時辰（2 小時），就不知道是哪個時辰；寬過一天，連哪一天都不知道。約 <b data-rotation-year="shichen">—</b> 年起時柱定不了，約 <b data-rotation-year="day">—</b> 年起日柱也定不了；到 26026 年，誤差是 <b data-rotation-end>—</b>。</p>
-      </figure>
-
-      <section id="four-pillar-determinacy" class="determinacy-panel" data-ready="false" data-diagram-grammar="pillar-verdict" aria-label="固定加二萬四千年、目前選定太陽黃經的四柱可判定範圍">
-        <div class="determinacy-verdict">
-          <span>固定 +24,000 公曆年 · 深時間研究模型（尚未獨立驗證）</span>
-          <strong>模型內：並非固定時間下的精確節界回歸</strong>
-          <small>同一太陽黃經下年／月可依條件回同柱；但模型中固定推進 +24,000 公曆年並未讓十二節界時間重合。日／時仍未能判定，不能把模型結果當成經獨立驗證的完整四柱週期反證。</small>
-        </div>
-        <div class="determinacy-head">
-          <strong class="determinacy-label">四柱可判範圍</strong>
-          <div class="determinacy-scope"><span>固定 +24,000 · 同一太陽黃經</span><strong id="determinacy-scope-value">等待研究時間狀態</strong></div>
-        </div>
-        <div class="determinacy-grid">
-          <article class="determinacy-card" data-determinacy-pillar="year" data-status="pending" data-resolved="false"><header><span>年</span><strong>年柱</strong></header><div class="determinacy-status">—</div><p>—</p></article>
-          <article class="determinacy-card" data-determinacy-pillar="month" data-status="pending" data-resolved="false"><header><span>月</span><strong>月柱</strong></header><div class="determinacy-status">—</div><p>—</p></article>
-          <article class="determinacy-card" data-determinacy-pillar="day" data-status="pending" data-resolved="false"><header><span>日</span><strong>日柱</strong></header><div class="determinacy-status">—</div><p>—</p></article>
-          <article class="determinacy-card" data-determinacy-pillar="hour" data-status="pending" data-resolved="false"><header><span>時</span><strong>時柱</strong></header><div class="determinacy-status">—</div><p>—</p></article>
-        </div>
-        <p class="research-figure-howto" data-figure-howto="03">怎麼看：左邊兩柱只看太陽走到哪，所以能算出來；右邊兩柱還要知道地球轉到哪一刻，24,000 年後這一點算不準。</p>
-        <div class="determinacy-foot"><strong>判定邊界：</strong> <span id="determinacy-footnote">—</span></div>
-      </section>
-
-      <div id="research-evidence-why" class="research-evidence-why"></div>
-
-
-      <details class="model-boundary research-evidence-appendix"><summary>模型邊界與來源</summary><p>離散層使用 proleptic Gregorian 與整數模運算。一般 Δ 的快速天文外圈仍使用 André Berger 1978 長期軌道參數，只比較春分歸零後的季節形狀；它刻意拿掉共同 seasonal phase。+24,000 主案例則另接 source-derived N-body 全年 absolute seasonal timeline，用來研究同一太陽黃經相對 Gregorian/TT reference lattice 的 10–14 天位移與節界窗口。這批深時間結果仍是 research-only：year-26026 frame 尚未在目標年獨立驗證，civil time、UTC／政治時區，以及由民用時刻定義的完整四柱也尚未因此取得 production authority。搜尋結果同樣不當作真正週期。</p></details>
-    </section>
-
     <section id="research-glossary" class="research-glossary" aria-labelledby="research-glossary-title">
       <h2 id="research-glossary-title">名詞解釋</h2>
-      <p class="research-glossary-lead">這頁用到的專有名詞，用白話說明。</p>
-      <dl>
-        <div id="term-ganzhi"><dt>干支／六十甲子</dt><dd>10 個天干和 12 個地支輪流配對，共 60 組，用完一輪再從「甲子」開始。年、月、日、時各自都用這 60 組在輪。</dd></div>
-        <div id="term-pillars"><dt>四柱</dt><dd>用年、月、日、時各一組干支，描述一個時間點，例如「丙午年、丁酉月、辛卯日、壬辰時」。</dd></div>
-        <div id="term-jie"><dt>節（十二節）</dt><dd>一年裡 12 個換月的時間點，例如立春、驚蟄、清明。八字的月份是在「節」的那一刻換，不是在每月 1 號換。</dd></div>
-        <div id="term-lichun"><dt>立春</dt><dd>十二節的第一個，也是八字「換年」的時刻，所以立春同時換年柱和月柱。</dd></div>
-        <div id="term-longitude"><dt>太陽黃經</dt><dd>太陽在一年循環裡走到哪個位置，用 0° 到 360° 表示。每走 15° 就是一個節氣。</dd></div>
-        <div id="term-recurrence"><dt>重遇</dt><dd>兩個（或多個）各自在輪的循環，同時回到和起點一樣的位置。</dd></div>
-        <div id="term-discrete"><dt>離散候選</dt><dd>只用整數曆法（公曆的閏年規則、60 年、60 日）算出來「看起來會重複」的年數。還沒用真實天文檢查，所以叫候選。</dd></div>
-        <div id="term-proxy"><dt>公曆代理</dt><dd>用公曆日期來近似「季節位置」。公曆很好算，但它不是真正的節氣時刻，所以只能當代理，最後要用天文驗證。</dd></div>
-        <div id="term-phase"><dt>相位／序位</dt><dd>在一個循環裡走到第幾格。例如「年序 0」代表年柱回到和起點相同的那一組干支。</dd></div>
-        <div id="term-delta"><dt>Δ（相隔年數）</dt><dd>比較時間和基準時間相差多少年。Δ = 0 就是同一天，不算重複。</dd></div>
-        <div id="term-tt-ut1"><dt>TT／UT1</dt><dd>兩種天文時間標準。TT 是均勻流動的時間，UT1 跟著地球自轉走。地球自轉會慢慢變慢，所以幾千年後兩者會差很多，這會影響日柱和時柱能不能算準。</dd></div>
-      </dl>
+      <nav class="glossary-index" aria-label="名詞分類">
+        <a href="#glossary-pillars">四柱與換月</a>
+        <a href="#glossary-cycles">曆法與週期</a>
+        <a href="#glossary-astronomy">天文時間與誤差</a>
+      </nav>
+
+      <section class="glossary-group" aria-labelledby="glossary-pillars">
+        <h3 id="glossary-pillars">四柱與換月</h3>
+        <dl>
+          <div id="term-ganzhi"><dt>干支／六十甲子</dt><dd>
+            <p data-term-short>天干有 10 個，地支有 12 個。兩列同步前進，走 60 步才會回到同一組配對。</p>
+            <p>從甲子起，下一組是乙丑，再到丙寅。天干走完就回頭，地支也各自循環。60 是 10 和 12 的最小公倍數，所以日柱每 60 天回來一次，年柱每 60 年回來一次。同一組干支要放在它所屬的柱裡讀。</p>
+            <a href="#research-sexagenary-cycle">試轉六十日干支</a>
+          </dd></div>
+          <div id="term-pillars"><dt>四柱</dt><dd>
+            <p data-term-short>年、月、日、時各取一組干支，四組共八個字。本頁案例是丙午年、丁酉月、庚寅日、甲申時。</p>
+            <figure class="glossary-figure">
+              <figcaption>2026 年 9 月 13 日下午 3 點，每欄是一柱</figcaption>
+              <table class="glossary-pillar-table">
+                <thead><tr><th scope="col">干支</th><th scope="col">年柱</th><th scope="col">月柱</th><th scope="col">日柱</th><th scope="col">時柱</th></tr></thead>
+                <tbody><tr><th scope="row">天干</th><td>丙</td><td>丁</td><td>庚</td><td>甲</td></tr>
+                <tr><th scope="row">地支</th><td>午</td><td>酉</td><td>寅</td><td>申</td></tr></tbody>
+              </table>
+            </figure>
+            <p>固定在申時時，日干也決定時柱的天干。附錄的 60／180 年案例因此可以先找庚寅日，再檢查它有沒有落在丁酉月，並用同一套規則比對四柱。</p>
+          </dd></div>
+          <div id="term-jie"><dt>節（十二節）</dt><dd>
+            <p data-term-short>二十四節氣裡，有十二個稱為「節」，用來切換月柱。從白露開始到寒露之前是酉月。</p>
+            <figure class="glossary-figure">
+              <figcaption>酉月的兩端各是一個「節」</figcaption>
+              <ol class="glossary-jie-ruler">
+                <li><strong>白露 · 165°</strong><span>節 · 酉月開始</span></li>
+                <li><strong>秋分 · 180°</strong><span>中氣 · 酉月中</span></li>
+                <li><strong>寒露 · 195°</strong><span>節 · 戌月開始</span></li>
+              </ol>
+            </figure>
+            <p>每個節發生在太陽黃經到達指定角度的那一刻。白露和寒露之間即使跨過公曆 10 月 1 日，仍依太陽是否已到寒露判定月柱。</p>
+          </dd></div>
+          <div id="term-lichun"><dt>立春</dt><dd>
+            <p data-term-short>太陽黃經到 315° 時是立春。本頁的排盤規則在這一刻同時換年柱和月柱。</p>
+            <p>立春開始寅月，也開始新一輪的年柱。靠近這個交界時，要知道立春的具體時刻，以及輸入時刻採用的時間標準。附錄的曆法實驗台用約 2 月 4 日估算，邊界案例要另查節氣資料。</p>
+          </dd></div>
+        </dl>
+      </section>
+
+      <section class="glossary-group" aria-labelledby="glossary-cycles">
+        <h3 id="glossary-cycles">曆法與週期</h3>
+        <dl>
+          <div id="term-recurrence"><dt>重遇與週期</dt><dd>
+            <p data-term-short>重遇是選定條件在某個時刻又對上。週期要求經過同樣長的間隔，整套規則能原樣再走一輪。</p>
+            <figure class="glossary-figure">
+              <figcaption>同一個案例，三個不同的比較條件</figcaption>
+              <ul class="glossary-comparisons">
+                <li><span>日期可以換，四柱再次對上</span><strong>180 年</strong></li>
+                <li><span>同為 9 月 13 日，年柱與日柱對上</span><strong>1,980 年</strong></li>
+                <li><span>公曆、年序、日序一起回到起點</span><strong>24,000 年</strong></li>
+              </ul>
+            </figure>
+            <p>180 年是從 2026 年到 2206 年的第一次重遇，下一次 2266 年只隔 60 年。24,000 年則是這三個曆法循環的共同週期。完整四柱是否會以同樣週期回歸，還要檢查節氣與自轉。</p>
+          </dd></div>
+          <div id="term-discrete"><dt>離散候選</dt><dd>
+            <p data-term-short>先用公曆 400 年、年序 60 年、日序 60 日三個整數循環算出的候選年距。</p>
+            <p>本案的 24,000 年讓三個曆法條件都對上。這一步先把候選縮小，接下來再檢查同一個節的實際到達時刻與地球自轉帶來的差異。</p>
+          </dd></div>
+          <div id="term-proxy"><dt>公曆代理</dt><dd>
+            <p data-term-short>用公曆日期近似季節位置，讓曆法步驟可以用整數計算。</p>
+            <p>公曆每 400 年重複的是閏年排法。附錄先用這個條件找到 24,000 年，再用太陽黃經到達指定角度的時間檢查節氣是否也對齊。</p>
+          </dd></div>
+          <div id="term-phase"><dt>相位／序位</dt><dd>
+            <p data-term-short>序位是在一輪中的位置。比較圖上的相位差，是目前位置相對起點差了多少格。</p>
+            <p>圖上的 0 表示兩個位置對齊，可以發生在甲子，也可以發生在原例的庚寅。每圈的格子單位不同，年序的一格是 1 年，日序的一格是 1 天。</p>
+          </dd></div>
+          <div id="term-delta"><dt>Δ（相隔年數）</dt><dd>
+            <p data-term-short>比較年份減去基準年份。以 2026 年為起點，2206 年的 Δ 是 180。</p>
+            <p>固定同月同日的實驗台會保留基準的月日，允許換日期的重遇案例則會在候選年內繼續找符合四柱的一天。先看圖說採用哪一種條件。</p>
+          </dd></div>
+        </dl>
+      </section>
+
+      <section class="glossary-group" aria-labelledby="glossary-astronomy">
+        <h3 id="glossary-astronomy">天文時間與誤差</h3>
+        <dl>
+          <div id="term-longitude"><dt>太陽黃經</dt><dd>
+            <p data-term-short>從春分點起算，太陽沿黃道走到哪個角度。每隔 15° 是一個節氣。</p>
+            <p>春分在 0°、夏至在 90°、秋分在 180°、冬至在 270°。固定同一個公曆時刻，是比較兩年太陽各走到幾度。固定黃經，是比較太陽到達同一位置各用了多少時間。</p>
+          </dd></div>
+          <div id="term-orbit"><dt>近日點／偏心率</dt><dd>
+            <p data-term-short>近日點是地球在軌道上離太陽最近的位置。偏心率描述軌道離圓形有多遠，0 代表正圓。</p>
+            <p>近日點的位置會移動，軌道也會慢慢變形。兩者會改變地球在一年中各段走多快，所以同一年裡，各個節的提前量會不一樣。附錄的軌道圖可以切換示意放大與真實比例。</p>
+            <a href="#seasonal-drift-orbit-details">查看兩個年代的軌道俯視圖</a>
+          </dd></div>
+          <div id="term-tt-ut1"><dt>TT／UT1</dt><dd>
+            <p data-term-short>本頁先用地球時 TT 表示節氣的推算時刻，再用跟著地球自轉的 UT1 判斷當地落在哪一天、哪個時辰。</p>
+            <p>ΔT＝TT−UT1。用 TT 減去估計的 ΔT，得到 UT1。</p>
+            <p>地球自轉快慢會變，遠未來的 ΔT 需要用模型外推。換算成當地時刻還要指定時差或經度與採用的規則。</p>
+            <a href="https://www.iers.org/iers/en/service/faqs/time/time">IERS 時間標準</a>
+          </dd></div>
+          <div id="term-sigma"><dt>±1σ／2σ 全寬</dt><dd>
+            <p data-term-short>本頁用 ±1σ 表示模型估計的誤差半寬，從估計時刻向前、向後各算一份。兩端之間的全寬是 2σ。</p>
+            <figure class="glossary-figure">
+              <figcaption>±20 分鐘示意，整段的寬度是 40 分鐘</figcaption>
+              <div class="glossary-sigma-ruler">
+                <span>−20 分鐘</span><strong>估計時刻</strong><span>＋20 分鐘</span>
+              </div>
+            </figure>
+            <p>模型的誤差仍可能落在這段範圍之外。判柱時要同時看誤差帶有多寬、離換日或換時辰界線有多遠。同樣寬的誤差帶，挪到界線旁就可能涵蓋兩格。</p>
+            <a href="#research-rotation-boundary-case">在誤差尺上試一次</a>
+          </dd></div>
+        </dl>
+      </section>
     </section>
 
   </main>
 
+  <script type="module" src="./src/research-appendix-navigation.js"></script>
   <script type="module" src="./src/recurrence-view.js"></script>
   <script type="module" src="./src/research-year-strip-view.js"></script>
   <script type="module" src="./src/research-cycle-comparison-view.js"></script>

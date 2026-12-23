@@ -367,9 +367,9 @@ test("reading order explains the global candidate before date/fan verification a
   assert.match(recurrenceHtml,/id="research-year-jiazi-ticks"/);
   assert.match(recurrenceView, /LCM\(1,200, 8,000\) = 24,000；三個離散曆法相位全歸零/);
   assert.match(recurrenceHtml, /data-diagram-grammar="condition-ladder"/);
-  assert.match(recurrenceHtml, /取 1,200 和 8,000 的最小公倍數，就是 24,000 年/);
+  assert.match(recurrenceHtml, /組數必須同時是 3 和 20 的倍數，最少要 60 組，也就是 24,000 年/);
   assert.match(recurrenceHtml, /兩個條件第一次同時成立是 1,980 年後/);
-  assert.match(recurrenceHtml, /1,980 不是 400 的倍數，所以季節位置還沒回來/);
+  assert.match(recurrenceHtml, /經過 1,980 年，還差 20 年才到下一個 400 年的倍數/);
   assert.ok(recurrenceHtml.includes('class="phase-gauge-caption"') && recurrenceHtml.includes("0 = 與基準同相位"));
 });
 
@@ -400,9 +400,8 @@ test("first-screen research milestones reuse the canonical delta state and date-
   // and its milestone buttons (attached right under it) live in the lab tools.
   const dials=recurrenceHtml.indexOf('id="research-cycle-fan"');
   const lab=recurrenceHtml.indexOf('id="research-lab"');
-  // 2026-11-28 appendix: the lab leads the page, then 01 with its conclusion and fan
-  assert.ok(outline < 0 && lab > 0 && lab < fan && fan < entry && entry < time && time < discrete &&
-    discrete < conclusion && conclusion < dials,
+  assert.ok(outline < 0 && discrete > 0 && discrete < conclusion && conclusion < dials &&
+    dials < lab && lab < fan && fan < entry && entry < time,
     "route map, 01 conclusion, the cycle fan; then in the lab: original fan, its milestone buttons, the time card");
   assert.match(recurrenceHtml,/data-research-entry="local" aria-pressed="false" disabled/);
   assert.match(recurrenceHtml,/data-research-entry="global" aria-pressed="false"/);
@@ -478,7 +477,7 @@ test("Research 01 proves 8,000 days closure and the 24,000 LCM without confusing
   assert.equal(400*20,8000);
   assert.equal(lcm(1200,8000),24000);
   assert.match(recurrenceHtml,/class="research-discrete-mechanism"/);
-  assert.match(recurrenceHtml,/400 年共有 146,097 天，除以 60 餘 57，要累積 20 個 400 年/);
-  assert.match(recurrenceHtml,/也就是 60 和 400 的最小公倍數/);
+  assert.match(recurrenceHtml,/每組有 146,097 天，除以 60 餘 57，日序要每 20 組才對上一次/);
+  assert.match(recurrenceHtml,/年序每 3 組對上一次，也就是 1,200 年/);
   assert.match(recurrenceView,/不是在局部重遇後再補 20 年/);
 });

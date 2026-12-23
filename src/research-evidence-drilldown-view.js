@@ -37,6 +37,7 @@ function hashTargets(panel) {
 function revealHash(details, panel) {
   if (!details || !panel || !hashTargets(panel)) return;
   details.open = true;
+  if (Number.isFinite(history.state?.appendixScroll)) return;
   requestAnimationFrame(() => {
     const id = decodeURIComponent(location.hash.slice(1));
     document.getElementById(id)?.scrollIntoView({ block:"start" });

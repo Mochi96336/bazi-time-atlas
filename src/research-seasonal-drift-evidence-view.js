@@ -104,7 +104,9 @@ if (root && curveSvg && orbitSvg && scrub && boundaryProofSvg) {
     const target = secondaryHashTarget();
     if (!target || !secondaryTools) return false;
     secondaryTools.open = true;
-    requestAnimationFrame(() => target.scrollIntoView({ block:"start" }));
+    if (!Number.isFinite(history.state?.appendixScroll)) {
+      requestAnimationFrame(() => target.scrollIntoView({ block:"start" }));
+    }
     return true;
   }
 
@@ -142,7 +144,7 @@ if (root && curveSvg && orbitSvg && scrub && boundaryProofSvg) {
       const label=svgEl("text",{
         x:left-12,y:y+4,"text-anchor":"end",class:"seasonal-proof-axis"
       },boundaryProofSvg);
-      label.textContent=tick===0?"0 d":tick+" d";
+      label.textContent=`${tick} 天`;
     }
 
     JIE_SUMMARY.rows.forEach((row,index)=>{
@@ -182,7 +184,7 @@ if (root && curveSvg && orbitSvg && scrub && boundaryProofSvg) {
         class:tick===0?"seasonal-proof-zero":"seasonal-proof-grid"
       },boundaryProofSvg);
       const label=svgEl("text",{x,y:22,"text-anchor":"middle",class:"seasonal-proof-axis"},boundaryProofSvg);
-      label.textContent=tick===0?"0":tick+" d";
+      label.textContent=`${tick} 天`;
     }
 
     JIE_SUMMARY.rows.forEach((row,index)=>{
@@ -682,6 +684,9 @@ if (root && curveSvg && orbitSvg && scrub && boundaryProofSvg) {
     );
     set("seasonal-drift-selected-total",signedDays(drift,3));
     set("seasonal-drift-selected-total-human",humanDrift(drift,3));
+    set("seasonal-boundary-reading", JIE_BY_LONGITUDE.has(longitude)
+      ? `${namedTerm}比零線基準早約 ${(-drift).toFixed(1)} 天。`
+      : "選一個節，查看它相對零線基準的提前天數。");
     set("seasonal-drift-selected-shape",signedDays(shape,3));
     set("seasonal-drift-phase-value",signedDays(DATA.meanDriftDays,3));
     set("seasonal-drift-shape-span",`${DATA.peakToPeakDays.toFixed(3)} d`);

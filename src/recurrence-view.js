@@ -474,7 +474,7 @@ function applyQueryPreset() {
     migrated.searchParams.delete("wheel");
     migrated.searchParams.set("date",formatDate(queryDate));
     migrated.searchParams.set("delta","0");
-    history.replaceState(null,"",migrated.pathname+migrated.search+migrated.hash);
+    history.replaceState(history.state,"",migrated.pathname+migrated.search+migrated.hash);
   }
   if (queryDate || rawDelta !== null) instrument.dataset.queryPreset = "1";
   return queryDelta;
@@ -552,7 +552,7 @@ function applyToolbarTargetClock(timeText) {
   url.searchParams.set("targetClock", "fixed-zone");
   url.searchParams.set("targetTime", timeText);
   if (!url.searchParams.has("ut1Offset")) url.searchParams.set("ut1Offset", offset?.value || "8");
-  history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
 }
 
 function applyJumpInstant(event) {
@@ -592,7 +592,7 @@ function syncQueryState() {
   const url = new URL(location.href);
   url.searchParams.set("date", formatDate(currentBase));
   url.searchParams.set("delta", String(currentDelta));
-  history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
 }
 
 function updateDeltaControlBounds() {

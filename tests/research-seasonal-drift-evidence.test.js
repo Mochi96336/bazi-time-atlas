@@ -17,13 +17,12 @@ test("Research 02 keeps the fixed +24k story visible before the delta sandbox", 
   const labStartForPanel = html.indexOf('id="research-lab"');
   const dynamicPanelStart = html.indexOf('class="astronomy-panel"', labStartForPanel);
   const researchEvidenceStart = html.indexOf('id="research-evidence"');
-  // 2026-11-28 appendix: the lab (with the other-Δ sandbox) leads the page.
   const labStart = html.indexOf('id="research-lab"');
   assert.ok(
     astronomyStart >= 0 &&
     seasonalEvidenceStart > astronomyStart &&
     researchEvidenceStart > seasonalEvidenceStart &&
-    labStart < astronomyStart &&
+    labStart > researchEvidenceStart &&
     dynamicPanelStart > labStart
   );
   assert.match(html, /主線案例 · 固定 2026 → 26026/);
@@ -183,7 +182,7 @@ test("Research 02 hierarchy leads with zero-line proof, then orbit, then deep cu
 
   assert.ok(summary >= 0 && verdict > summary && cursor > verdict);
   assert.ok(proof > cursor && orbit > proof && detail > orbit && controls > detail && curve > controls);
-  assert.match(html, /0 天＝回到原位/);
+  assert.match(html, /0 天＝同一個節恰好相隔 24,000 個公曆年/);
   assert.match(html, /<strong>為什麼會提早？<\/strong>/);
   assert.match(html, /看完整節界偏移/);
   assert.match(html, /扣除平均，看年內起伏/);

@@ -9,7 +9,8 @@ import {
   nextYearDayReturn,
   sexagenaryName,
   rotationCrossingYear,
-  rotationRangeHours
+  rotationRangeHours,
+  seasonalReturnExample
 } from "../src/research-reading-figures.js";
 
 // Review 2026-11-21 (research reading v2): every step is question → one
@@ -58,8 +59,7 @@ test("the lab leads with the same cycle fan, its controls right above it, then o
   assert.match(lab.slice(instrumentEnd, instrumentEnd + 80), /<\/section>\s*<div class="research-entry"/);
   assert.match(html, /<div id="research-discrete-tools" class="research-discrete-tools">/);
   assert.match(lab, /<details id="research-lab-tools" class="research-lab-tools">\s*<summary><strong>研究者工具<\/strong>/);
-  // 2026-11-28 appendix: the lab leads, ahead of the three data sections
-  assert.ok(html.indexOf('id="research-lab"') < html.indexOf('id="research-discrete"'));
+  assert.ok(html.indexOf('id="research-evidence"') < html.indexOf('id="research-lab"'));
   assert.ok(html.indexOf('id="research-lab"') < html.indexOf('id="research-glossary"'));
 });
 
@@ -96,8 +96,26 @@ test("03 rotation figure: the 1σ ΔT range passes one double-hour, then one day
   assert.equal(rotationCrossingYear(24), 8000);
   const endDays = rotationRangeHours(26026) / 2 / 24;
   assert.ok(endDays > 6 && endDays < 8, `±${endDays} days at 26026`);
-  assert.match(html, /1σ，約 68% 的把握/);
+  assert.match(html, /誤差帶的全寬（2σ）/);
+  assert.match(html, /誤差帶有沒有跨過換柱界線/);
   assert.match(html, /<script type="module" src="\.\/src\/research-reading-figures\.js"><\/script>/);
+});
+
+test("the appendix shows both 180-year and 60-year returns in the same example", () => {
+  const years = [2026, 2086, 2146, 2206, 2266];
+  const rows = years.map(year => {
+    const { start, end, phase, days, candidates: [candidate] } = seasonalReturnExample(year);
+    assert.equal(candidate.match, candidate.offset >= start && candidate.offset < end);
+    const label = year === 2026 ? "起點" : candidate.match ? "對上" : "差月柱";
+    assert.match(html, new RegExp(`data-return-year="${year}"[^>]*>${year}<span>${label}</span>`));
+    assert.equal(candidate.offset, 12 + (60 - phase) % 60);
+    return [candidate.month, candidate.day, candidate.monthPillar, candidate.match, days, phase];
+  });
+  assert.deepEqual(rows, [
+    [9, 13, "丁酉", true, 0, 0], [10, 28, "戊戌", false, 21915, 15],
+    [10, 14, "戊戌", false, 43829, 29], [9, 30, "丁酉", true, 65743, 43],
+    [9, 15, "丁酉", true, 87658, 58]
+  ]);
 });
 
 test("02 keeps its model caveat and states the result as a model result", () => {

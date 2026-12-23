@@ -15,6 +15,11 @@
   <link rel="stylesheet" href="./atlas-tools.css" id="time-context-control-style" data-analysis-first-screen="1" data-atlas-solar-time-analysis="1" data-inverse-time-search="1" data-atlas-visible-ten-gods-styles="1" data-analysis-first-screen-polish="1" data-analysis-tools-rail="1" data-desktop-tools-workspace="1" data-selected-instant-editor="1">
   <link rel="stylesheet" href="./atlas-wheel-finish.css">
   <link rel="stylesheet" href="./research-scroll.css">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+    }
+  </style>
 </head>
 <body>
   <main class="kinetic-shell">
@@ -300,7 +305,7 @@
       <div id="research-actions" hidden>
         <button type="button" id="research-back">回到時間圖譜</button>
         <button type="button" id="research-again">從頭再看</button>
-        <a id="research-more" href="./recurrence.html">資料與方法 →</a>
+        <a id="research-more" href="./recurrence.html?from=research">資料與方法 →</a>
       </div>
     </section>
     <p id="research-hint" hidden><span class="desk">往下捲動，或按 <kbd>↓</kbd></span><span class="touch">往上滑，或點一下</span><i></i></p>
