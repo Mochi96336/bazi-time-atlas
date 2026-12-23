@@ -11,6 +11,7 @@ import {
 import { createScrollFeel } from "./scroll-feel.js";
 import { createResearchOverlay } from "./scroll-overlay.js";
 import { createOrbitPlate } from "./scroll-orbit.js";
+import { parseAtlasSearch } from "../wheel/atlas-display-model.js";
 import { RADII, WHEEL_CENTER } from "../wheel/ring-model.js";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -381,7 +382,8 @@ async function enter({ opening }) {
   frame(true);
 }
 
-async function leave({ toNow = true } = {}) {
+// toInstant: the instant to return to; without one the wheel goes to now.
+async function leave({ toInstant = null } = {}) {
   const s = session;
   if (!s) return;
   session = null;
@@ -407,7 +409,9 @@ async function leave({ toNow = true } = {}) {
   delete document.documentElement.dataset.view;
   researchHost.setResearchView(false);
   researchHost.refreshCamera();
-  if (toNow) {
+  if (Number.isFinite(toInstant)) {
+    await researchHost.dialTo(toInstant, "history");
+  } else {
     await researchHost.dialTo(Date.now(), "now");
     // back to the plain atlas address (it follows the live clock again)
     if (!isResearchUrl()) history.replaceState(history.state, "", "./");
@@ -421,6 +425,13 @@ for (const a of researchLinks) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
     if (session) return;
+    if (instrument.dataset.followingNow === "true") {
+      // A live clock has no chosen instant: Back should return to now, not to
+      // the moment 現在 was last pressed.
+      const home = new URL(location.href);
+      home.searchParams.delete("instant");
+      history.replaceState(history.state, "", home);
+    }
     history.pushState({ view: "research" }, "", "./?view=research");
     enter({ opening: true });
   });
@@ -435,7 +446,8 @@ ui.back.addEventListener("click", () => { history.pushState({}, "", "./"); leave
 ui.again.addEventListener("click", () => session?.feel?.jumpTo(0));
 addEventListener("popstate", () => {
   if (isResearchUrl() && !session) enter({ opening: false });
-  else if (!isResearchUrl() && session) leave();
+  // Back returns to the instant the reader had chosen (kept in that entry's URL).
+  else if (!isResearchUrl() && session) leave({ toInstant: parseAtlasSearch(location.search).instantMs });
 });
 if (isResearchUrl()) enter({ opening: false });
 
