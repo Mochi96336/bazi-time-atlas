@@ -318,9 +318,11 @@ async function enter({ opening }) {
   if (!returningToConclusion) {
     body.dataset.researchScene = "open0";
     setCopy(SCENES[0].state(0).copy, true, { scene: "open0" });
-    ui.hint.classList.remove("gone");
-    ui.hint.hidden = false;
   }
+  // Shown only near the top (frame() toggles "gone" by scroll position), so
+  // 從頭再看 from the conclusion brings it back too.
+  ui.hint.classList.toggle("gone", returningToConclusion);
+  ui.hint.hidden = false;
 
   if (animate) {
     // Keep the reframe behind the mask. The wheel starts turning as the light

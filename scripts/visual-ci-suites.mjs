@@ -34,6 +34,7 @@ export const VISUAL_CI_SUITES = Object.freeze({
   research: [
     "check-recurrence-lab.mjs",
     "check-research-task-hierarchy.mjs",
+    "check-research-appendix-history.mjs",
     "check-research-date-explorer.mjs",
     "check-astronomical-residuals.mjs",
     "check-four-pillar-determinacy.mjs",

@@ -588,7 +588,14 @@ function shiftBySelectedStep(direction) {
 }
 
 
+// Once the reader has changed the date or Δ, the address bar follows what is
+// shown. Back/Forward inside the page only moves the reading position, so an
+// older entry's query is brought up to date instead of undoing the change.
+let queryFollowsState = false;
+addEventListener("popstate", () => { if (queryFollowsState) syncQueryState(); });
+
 function syncQueryState() {
+  queryFollowsState = true;
   const url = new URL(location.href);
   url.searchParams.set("date", formatDate(currentBase));
   url.searchParams.set("delta", String(currentDelta));

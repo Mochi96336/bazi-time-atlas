@@ -112,8 +112,14 @@ function targetClockPreset() {
   });
 }
 
+// Same rule as the date and Δ query (recurrence-view.js): Back/Forward keeps
+// the reader's clock settings and updates the older entry's query.
+let clockQueryFollowsState = false;
+addEventListener("popstate", () => { if (clockQueryFollowsState) syncTargetClockQuery(); });
+
 function syncTargetClockQuery() {
   if (!targetClockControls) return;
+  clockQueryFollowsState = true;
   const url = new URL(location.href);
   const enabled = targetClockControls.enabled.checked;
   if (enabled) {

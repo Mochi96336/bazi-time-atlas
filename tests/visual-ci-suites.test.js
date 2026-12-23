@@ -33,7 +33,7 @@ test("all eight matrix shards execute real existing scripts exactly once", () =>
   assert.deepEqual(Object.keys(VISUAL_CI_SUITES), expected);
   const scripts = Object.values(VISUAL_CI_SUITES).flat();
   assert.equal(new Set(scripts).size, scripts.length);
-  assert.equal(scripts.length, 57, "keep the full browser + screenshot checks, including seasonal Research, Research diagram labs, and Research production evidence");
+  assert.equal(scripts.length, 58, "keep the full browser + screenshot checks, including seasonal Research, Research diagram labs, and Research production evidence");
   for (const script of scripts) {
     assert.ok(existsSync(new URL("../scripts/" + script, import.meta.url)), "missing " + script);
   }
@@ -41,6 +41,8 @@ test("all eight matrix shards execute real existing scripts exactly once", () =>
   assert.match(workflow, /fail-fast: false/);
   assert.match(workflow, /run: node scripts\/run-visual-ci-suite\.mjs/);
   assert.ok(VISUAL_CI_SUITES.research.includes("check-seasonal-drift-evidence-live.mjs"));
+  assert.ok(VISUAL_CI_SUITES.research.includes("check-research-appendix-history.mjs"),
+    "Back in the appendix keeps query, focus and the opening hint in step");
   assert.ok(VISUAL_CI_SUITES["capture-pages"].includes("visual-check-r16-phase-fan.mjs"),
     "#614 label-layout regression runs alongside #617 native seam");
   assert.ok(

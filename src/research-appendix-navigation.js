@@ -81,6 +81,8 @@ document.addEventListener("click", event => {
 
   event.preventDefault();
   const changesHash = location.hash !== link.hash;
+  // Enter on a link arrives as a click without a pointer (detail 0).
+  const byKeyboard = event.detail === 0;
   const source = {
     ...history.state,
     appendixEntry: history.state?.appendixEntry ?? newEntryKey(),
@@ -88,7 +90,11 @@ document.addEventListener("click", event => {
   };
   if (changesHash) {
     // Record the source before any disclosure can move it down the page.
-    readingPositions.set(source.appendixEntry, { element: link, offset: link.getBoundingClientRect().top });
+    readingPositions.set(source.appendixEntry, {
+      element: link,
+      offset: link.getBoundingClientRect().top,
+      restoreFocus: byKeyboard ? () => link.focus({ preventScroll: true }) : null
+    });
     history.scrollRestoration = "manual";
     history.replaceState(source, "");
   }
@@ -100,10 +106,14 @@ document.addEventListener("click", event => {
   }
   markTarget(target);
   const entry = history.state?.appendixEntry;
-  if (entry) readingPositions.set(entry, { element: target, offset: margin });
+  if (entry) readingPositions.set(entry, {
+    element: target,
+    offset: margin,
+    restoreFocus: byKeyboard ? () => focusTarget(target) : null
+  });
   scrollToPosition(destination, () => {
     history.replaceState({ ...history.state, appendixScroll: scrollY }, "");
-    if (event.detail === 0) focusTarget(target);
+    if (byKeyboard) focusTarget(target);
   });
 }, true);
 
@@ -113,6 +123,7 @@ addEventListener("popstate", event => {
   if (!Number.isFinite(state?.appendixScroll)) return;
   const position = readingPositions.get(state.appendixEntry);
   if (position?.element.isConnected && position.element.getClientRects().length) {
+    position.restoreFocus?.();
     scrollToPosition(() => positionWithOffset(position.element, position.offset));
   } else {
     scrollToPosition(() => state.appendixScroll);
