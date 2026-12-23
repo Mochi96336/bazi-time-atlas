@@ -24,8 +24,8 @@
 
   <script>
     const EXPECTED_NAV = ["時間圖譜", "研究"];
-    // The research view lives on the home wheel; the older page links to itself.
-    const researchHref = id => id === "recurrence-mobile" ? "./recurrence.html" : "./?view=research";
+    // The research view lives on the home wheel; every page links there.
+    const RESEARCH_HREF = "./?view=research";
     const probe = document.querySelector("#probe");
     const specs = [
       ["atlas-mobile", "../../"],
@@ -94,7 +94,7 @@
         const researchContract = researchLinks.length === 1
           && research === links.at(-1)
           && research?.classList.contains("research-link")
-          && research?.getAttribute("href") === researchHref(id);
+          && research?.getAttribute("href") === RESEARCH_HREF;
 
         navMatches[id] = labels.length === EXPECTED_NAV.length
           && labels.every((label, index) => label === EXPECTED_NAV[index])
@@ -144,12 +144,14 @@
       const deltaStepMinus = recurrenceDoc.querySelector("#research-delta-step-minus");
       const baseEditor = recurrenceDoc.querySelector("#research-base-editor");
       const baseEditorSummary = baseEditor?.querySelector(":scope > summary");
-      const recurrenceOutline = recurrenceDoc.querySelector(".research-outline");
-      const recurrenceOutlineLinks = [...recurrenceDoc.querySelectorAll(".research-outline a")];
+      // The appendix contents sit in a disclosure: audit them open.
+      const appendixDirectory = recurrenceDoc.querySelector(".research-appendix-directory");
+      if (appendixDirectory) appendixDirectory.open = true;
+      const recurrenceOutline = recurrenceDoc.querySelector(".research-appendix-toc");
+      const recurrenceOutlineLinks = [...recurrenceDoc.querySelectorAll(".research-appendix-toc a")];
       const recurrenceQuestion = recurrenceDoc.querySelector(".recurrence-intro h1");
       const recurrenceLede = recurrenceDoc.querySelector(".recurrence-intro .lede");
       const recurrenceAlignmentRows = [...recurrenceDoc.querySelectorAll(".research-alignment-row")];
-      const recurrenceNext = recurrenceDoc.querySelector("#research-overview-caption");
       const recurrenceScope = recurrenceDoc.querySelector(".scope-note");
       const phaseFanPanel = recurrenceDoc.querySelector("#discrete-phase-fan-details");
       const sexagenaryDetails = recurrenceDoc.querySelector("#discrete-sexagenary-details");
@@ -157,7 +159,7 @@
       const astronomyTaskHead = recurrenceDoc.querySelector("#research-astronomy > .research-task-head");
       const researchTaskNav = recurrenceDoc.querySelector(".research-task-nav");
       const discreteTaskHead = recurrenceDoc.querySelector("#research-discrete > .research-task-head");
-      const outlineLink = recurrenceDoc.querySelector(".research-outline a");
+      const outlineLink = recurrenceDoc.querySelector(".research-appendix-toc a");
       const candidateButton = candidateButtons?.querySelector("button");
       const baseDateInput = recurrenceDoc.querySelector(".base-date input");
       const modelBoundarySummary = recurrenceDoc.querySelector(".model-boundary summary");
@@ -216,13 +218,13 @@
       probe.dataset.recurrenceQuestionText = recurrenceQuestion?.textContent.trim() ?? "missing";
       probe.dataset.recurrenceAlignmentCount = String(recurrenceAlignmentRows.length);
       probe.dataset.recurrenceAlignmentText = recurrenceAlignmentRows.map(node => node.textContent.replace(/\s+/g," ").trim()).join("|");
-      probe.dataset.recurrenceNextText = recurrenceNext?.textContent.replace(/\s+/g," ").trim() ?? "missing";
-      probe.dataset.recurrenceSpineDiscrete = recurrenceDoc.querySelector("#research-spine-discrete")?.textContent.trim() ?? "missing";
-      probe.dataset.recurrenceSpineAstronomy = recurrenceDoc.querySelector("#research-spine-astronomy")?.textContent.trim() ?? "missing";
-      probe.dataset.recurrenceSpineEvidence = recurrenceDoc.querySelector("#research-spine-evidence")?.textContent.trim() ?? "missing";
       probe.dataset.recurrenceScopeHidden = String(hidden(recurrenceWin, recurrenceScope));
       probe.dataset.recurrenceOutlineVisible = String(Boolean(recurrenceOutline && !hidden(recurrenceWin, recurrenceOutline)));
       probe.dataset.recurrenceOutlineCount = String(recurrenceOutlineLinks.length);
+      probe.dataset.recurrenceOutlineMatchesHeadings = String(recurrenceOutlineLinks.every(link => {
+        const heading = recurrenceDoc.getElementById(link.hash.slice(1))?.querySelector("h2");
+        return heading && link.lastChild.textContent.trim() === heading.textContent.trim();
+      }));
       probe.dataset.recurrenceOutlineTop = String(Math.round(outlineRect?.top ?? -1));
       probe.dataset.recurrenceOutlineBottom = String(Math.round(outlineRect?.bottom ?? -1));
       probe.dataset.recurrenceOutlineHeight = String(Math.round(outlineRect?.height ?? -1));
@@ -262,7 +264,7 @@
       // Review 2026-11-21: the page answers first — the one-sentence answer
       // must start in the first mobile viewport; in the lab the derivation
       // thesis must still precede the date explorer.
-      const plainConclusionRect = recurrenceDoc.querySelector(".research-question-intro .research-answer")?.getBoundingClientRect();
+      const plainConclusionRect = recurrenceDoc.querySelector(".research-appendix-intro .lede")?.getBoundingClientRect();
       probe.dataset.recurrenceDerivationThesisStartsInFirstViewport = String(Boolean(
         plainConclusionRect &&
         plainConclusionRect.top >= 0 &&

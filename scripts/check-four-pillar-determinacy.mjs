@@ -73,12 +73,12 @@ for (const delta of [0,400,1980,24000]) {
   if (attr(fixed.panel, "data-explorer-delta-years") !== String(delta)) {
     throw new Error(`03 lost explorer provenance at Δ=${delta}: ${fixed.url}`);
   }
-  if (attr(fixed.panel, "data-selected-longitude") !== "315") {
-    throw new Error(`03 did not initialize from the default Li Chun crossing at Δ=${delta}: ${fixed.url}`);
+  if (attr(fixed.panel, "data-selected-longitude") !== "165") {
+    throw new Error(`03 did not initialize from the default 白露 crossing (the month of the page's case) at Δ=${delta}: ${fixed.url}`);
   }
   for (const expected of [
     "年／月可回同柱 · 日／時未能判定",
-    "立春 · 315°",
+    "白露 · 165°",
     "模型內：並非固定時間下的精確節界回歸"
   ]) {
     if (!fixed.dom.includes(expected)) {

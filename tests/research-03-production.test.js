@@ -89,7 +89,7 @@ test("Research conclusions state the TT time baseline and deep-time validation b
   const check02=await readFile(new URL("../scripts/visual-check-research-02-production.mjs",import.meta.url),"utf8");
   const check03=await readFile(new URL("../scripts/visual-check-research-03-production.mjs",import.meta.url),"utf8");
   assert.match(html,/到達時刻（TT，均勻流動的天文時間）相減，再扣掉整整 24,000 個公曆年（8,765,820 天）/);
-  assert.match(html,/日柱加公曆要 8,000 年/);
+  assert.match(html,/日序要每 20 組才對上一次，也就是 8,000 年/);
   assert.match(html,/26026 年的框架還沒有獨立驗證，所以是模型推算/);
   assert.match(html,/模型內：並非固定時間下的精確節界回歸/);
   assert.match(view,/targetYearFrameIndependentlyValidated="false"/);

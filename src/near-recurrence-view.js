@@ -5,6 +5,7 @@ const instrument = document.querySelector("#recurrence-instrument");
 const ranking = document.querySelector("#near-recurrence-ranking");
 const chart = document.querySelector("#near-recurrence-chart");
 const deepTimeBadge = document.querySelector("#deep-time-badge");
+const labLink = document.querySelector("#near-search-lab-link");
 let currentSearch = null;
 let lastChartWidth = 0;
 
@@ -41,10 +42,6 @@ function selectCandidate(candidate) {
       source: "near-recurrence"
     }
   }));
-  instrument?.scrollIntoView({
-    behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-    block: "start"
-  });
 }
 
 function renderRanking(search) {
@@ -62,7 +59,7 @@ function renderRanking(search) {
     row.dataset.maxResidualHours = candidate.maxAbsHours.toFixed(6);
     row.setAttribute(
       "aria-label",
-      `跳到 +${formatYears(candidate.deltaYears)} 年，十二節最大殘差 ${candidate.maxAbsHours.toFixed(2)} 小時`
+      `選擇 +${formatYears(candidate.deltaYears)} 年，十二節最大殘差 ${candidate.maxAbsHours.toFixed(2)} 小時`
     );
     row.innerHTML = `
       <span>${index + 1}</span>
@@ -78,7 +75,7 @@ function renderRanking(search) {
 function makeDotInteractive(dot, candidate) {
   dot.setAttribute("role", "button");
   dot.setAttribute("tabindex", "0");
-  dot.setAttribute("aria-label", `跳到 +${formatYears(candidate.deltaYears)} 年`);
+  dot.setAttribute("aria-label", `選擇 +${formatYears(candidate.deltaYears)} 年`);
   dot.addEventListener("click", () => selectCandidate(candidate));
   dot.addEventListener("keydown", event => {
     if (event.key !== "Enter" && event.key !== " ") return;
@@ -157,6 +154,11 @@ function renderSelection() {
 
   if (deepTimeBadge) deepTimeBadge.hidden = !deep;
   setText("deep-time-badge-value", deep ? `+${formatYears(selectedDelta)} 年` : "—");
+  if (labLink) {
+    labLink.hidden = !exactCandidate;
+    labLink.firstElementChild.textContent = exactCandidate
+      ? `實驗台已套用 +${formatYears(selectedDelta)} 年。` : "";
+  }
 
   ranking?.querySelectorAll(".near-ranking-row").forEach(row => {
     const selected = Number(row.dataset.deltaYears) === selectedDelta;
@@ -200,6 +202,7 @@ function renderSearch(baseYear) {
     renderSelection();
   } catch (error) {
     currentSearch = null;
+    if (labLink) labLink.hidden = true;
     ranking?.replaceChildren();
     chart?.replaceChildren();
     setText("near-candidate-count", "—");

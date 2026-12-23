@@ -9,7 +9,8 @@ import {
   nextYearDayReturn,
   sexagenaryName,
   rotationCrossingYear,
-  rotationRangeHours
+  rotationRangeHours,
+  seasonalReturnExample
 } from "../src/research-reading-figures.js";
 
 // Review 2026-11-21 (research reading v2): every step is question → one
@@ -58,7 +59,7 @@ test("the lab leads with the same cycle fan, its controls right above it, then o
   assert.match(lab.slice(instrumentEnd, instrumentEnd + 80), /<\/section>\s*<div class="research-entry"/);
   assert.match(html, /<div id="research-discrete-tools" class="research-discrete-tools">/);
   assert.match(lab, /<details id="research-lab-tools" class="research-lab-tools">\s*<summary><strong>研究者工具<\/strong>/);
-  assert.ok(html.indexOf('id="research-lab"') > html.indexOf('id="research-evidence"'));
+  assert.ok(html.indexOf('id="research-evidence"') < html.indexOf('id="research-lab"'));
   assert.ok(html.indexOf('id="research-lab"') < html.indexOf('id="research-glossary"'));
 });
 
@@ -95,8 +96,26 @@ test("03 rotation figure: the 1σ ΔT range passes one double-hour, then one day
   assert.equal(rotationCrossingYear(24), 8000);
   const endDays = rotationRangeHours(26026) / 2 / 24;
   assert.ok(endDays > 6 && endDays < 8, `±${endDays} days at 26026`);
-  assert.match(html, /1σ，約 68% 的把握/);
+  assert.match(html, /誤差帶的全寬（2σ）/);
+  assert.match(html, /誤差帶有沒有跨過換柱界線/);
   assert.match(html, /<script type="module" src="\.\/src\/research-reading-figures\.js"><\/script>/);
+});
+
+test("the appendix shows both 180-year and 60-year returns in the same example", () => {
+  const years = [2026, 2086, 2146, 2206, 2266];
+  const rows = years.map(year => {
+    const { start, end, phase, days, candidates: [candidate] } = seasonalReturnExample(year);
+    assert.equal(candidate.match, candidate.offset >= start && candidate.offset < end);
+    const label = year === 2026 ? "起點" : candidate.match ? "對上" : "差月柱";
+    assert.match(html, new RegExp(`data-return-year="${year}"[^>]*>${year}<span>${label}</span>`));
+    assert.equal(candidate.offset, 12 + (60 - phase) % 60);
+    return [candidate.month, candidate.day, candidate.monthPillar, candidate.match, days, phase];
+  });
+  assert.deepEqual(rows, [
+    [9, 13, "丁酉", true, 0, 0], [10, 28, "戊戌", false, 21915, 15],
+    [10, 14, "戊戌", false, 43829, 29], [9, 30, "丁酉", true, 65743, 43],
+    [9, 15, "丁酉", true, 87658, 58]
+  ]);
 });
 
 test("02 keeps its model caveat and states the result as a model result", () => {
@@ -121,12 +140,10 @@ test("glossary terms open their definition in place and keep the jump link witho
   assert.match(glossaryJs, /link\.setAttribute\("aria-expanded", "true"\)/);
 });
 
-test("the opening answers in one sentence, then a to-scale overview, then three chapter links", () => {
-  assert.match(html, /class="lede research-answer">目前找不到<a class="research-term" href="#term-pillars">四柱<\/a>完整重複的週期。<\/p>/);
-  assert.ok(html.indexOf('id="research-overview"') < html.indexOf('class="research-outline research-answer-map"'));
-  assert.match(html, /data-stop="local" style="--x:8\.25%"/);
-  assert.equal((html.match(/data-research-spine="/g) ?? []).length, 3);
-  assert.doesNotMatch(html, /research-alignment-map/);
+test("the appendix opens with its title, the way back to the story, and a table of contents", () => {
+  assert.ok(html.indexOf('class="research-appendix-back"') < html.indexOf('id="research-appendix-title"'));
+  assert.ok(html.indexOf('class="research-appendix-toc"') < html.indexOf('id="research-lab"'));
+  assert.doesNotMatch(html, /id="research-overview"|research-answer-map|research-alignment-map/);
 });
 
 test("rhythm comes from spacing tokens, without !important", () => {

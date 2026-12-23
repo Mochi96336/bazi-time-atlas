@@ -37,6 +37,7 @@ function hashTargetsPhaseFan(details, instrument) {
 
 function revealPhaseFanHash(details, instrument) {
   if (!details || !instrument || !hashTargetsPhaseFan(details, instrument)) return;
+  if (Number.isFinite(history.state?.appendixScroll)) return;
   requestAnimationFrame(() => {
     const id = decodeURIComponent(location.hash.slice(1));
     document.getElementById(id)?.scrollIntoView({ block:"start" });
@@ -170,6 +171,7 @@ function hashTargetsCycle(details, cycle) {
 function revealCycleHash(details, cycle) {
   if (!details || !cycle || !hashTargetsCycle(details, cycle)) return;
   details.open = true;
+  if (Number.isFinite(history.state?.appendixScroll)) return;
   requestAnimationFrame(() => {
     const id = decodeURIComponent(location.hash.slice(1));
     document.getElementById(id)?.scrollIntoView({ block:"start" });
@@ -181,6 +183,7 @@ function bindSexagenaryLookup(details) {
   if (!details || !lookup || lookup.dataset.disclosureBound === "1") return;
   lookup.dataset.disclosureBound = "1";
   lookup.addEventListener("click", event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     details.open = true;
     const nextHash = `#${details.id}`;

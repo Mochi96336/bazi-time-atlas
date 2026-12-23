@@ -66,31 +66,25 @@ const astronomy = sectionById(probe.dom, "research-astronomy") + lab;
 const evidence = sectionById(probe.dom, "research-evidence") + lab;
 
 for (const expected of [
-  "八字多久會重複一次？",
-  "完整重複的週期",
+  "研究附錄：資料與方法",
+  "為什麼相隔 60 或 180 年？",
   "粗略週期從哪裡來？",
   "八字的節界回來了嗎？",
   "對八字意味著什麼？",
   "固定 24,000 年候選 → 12 節界校驗",
-  "12 / 12 節界位移 → 四柱可判範圍",
-  "曆法上三個循環全部對上",
-  "但真正的節氣沒有回來",
-  "所以 24,000 年不是四柱的週期"
+  "12 / 12 節界位移 → 四柱可判範圍"
 ]) {
   if (!probe.dom.includes(expected)) {
-    throw new Error(`Research narrative spine missing "${expected}": ${probe.url}`);
+    throw new Error(`Research appendix chapter missing "${expected}": ${probe.url}`);
   }
 }
 
 const identityProbe = dump("recurrence.html?delta=0");
 for (const expected of [
-  "曆法上三個循環全部對上",
-  "但真正的節氣沒有回來",
-  "所以 24,000 年不是四柱的週期",
   "主線案例 · 固定 2026 → 26026",
   "12 / 12",
   "全部提前",
-  "0 天＝回到原位"
+  "0 天＝同一個節恰好相隔 24,000 個公曆年"
 ]) {
   if (!identityProbe.dom.includes(expected)) {
     throw new Error(`Research fixed main story missing at default delta=0 "${expected}": ${identityProbe.url}`);
@@ -241,7 +235,7 @@ for (const expected of [
   "共同追蹤：太陽年",
   "十二節／八字月序",
   "缺季節位置",
-  "要三個一起回來，取 1,200 和 8,000 的最小公倍數",
+  "組數必須同時是 3 和 20 的倍數，最少要 60 組",
   "用 Δ 驗算",
   "LCM(1,200, 8,000) = 24,000",
   "其他時間",
@@ -249,7 +243,7 @@ for (const expected of [
   "60 年序",
   "60 日序",
   "季節形狀 RMS",
-  "0 天＝回到原位",
+  "0 天＝同一個節恰好相隔 24,000 個公曆年",
   "四柱可判範圍",
   "固定 +24,000 · 同一太陽黃經",
   "年／月可回同柱 · 日／時未能判定",

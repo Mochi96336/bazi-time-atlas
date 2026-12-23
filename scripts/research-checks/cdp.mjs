@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-export const BASE = process.env.RESEARCH_BASE || "http://127.0.0.1:4173";
+export const BASE = (process.env.RESEARCH_BASE || process.env.BASE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
 export const OUT = path.resolve("tmp/research-checks");
 export const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -37,6 +37,8 @@ export async function launch({ gpu = false } = {}) {
   const profile = mkdtempSync(path.join(tmpdir(), "research-check-"));
   const flags = ["--headless=new", "--hide-scrollbars", "--disable-renderer-backgrounding", "--disable-background-timer-throttling",
     `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`];
+  // CI runners have no user namespace for the sandbox and a small /dev/shm.
+  if (process.env.CI) flags.push("--no-sandbox", "--disable-dev-shm-usage");
   flags.push(...(gpu ? ["--enable-gpu"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]));
   const chrome = spawn(chromePath(), [...flags, "about:blank"]);
   let target;

@@ -6,7 +6,7 @@
 // drawn through the renderer (ring poses) and scroll-overlay.js (marks).
 import { researchHost } from "../kinetic-atlas.js";
 import {
-  BASE_MS, EXT, EXT_BEST, SCENES, SUN0, clamp, fmt, locate, signed, stopUnits, totalLength
+  BASE_MS, EXT, EXT_BEST, SCENES, SUN0, clamp, fmt, locate, signed, stopUnits, totalLength, unitsAt
 } from "./scroll-scenes.js";
 import { createScrollFeel } from "./scroll-feel.js";
 import { createResearchOverlay } from "./scroll-overlay.js";
@@ -275,6 +275,7 @@ function measureLayout() {
 
 async function enter({ opening }) {
   if (session) return;
+  const returningToConclusion = !opening && location.hash === "#conclusion";
   const s = session = { ready: false, mobile: matchMedia("(max-width: 700px)").matches, sceneIndex: -1, poseKey: "", ledgerKey: "" };
   const animate = opening && !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -313,10 +314,14 @@ async function enter({ opening }) {
   if (session !== s) return;
   measureLayout();
   applyCamera({ pan: 0 });
-  body.dataset.researchScene = "open0";
-  setCopy(SCENES[0].state(0).copy, true, { scene: "open0" });
   ui.actions.hidden = true;
-  ui.hint.classList.remove("gone");
+  if (!returningToConclusion) {
+    body.dataset.researchScene = "open0";
+    setCopy(SCENES[0].state(0).copy, true, { scene: "open0" });
+  }
+  // Shown only near the top (frame() toggles "gone" by scroll position), so
+  // 從頭再看 from the conclusion brings it back too.
+  ui.hint.classList.toggle("gone", returningToConclusion);
   ui.hint.hidden = false;
 
   if (animate) {
@@ -352,6 +357,17 @@ async function enter({ opening }) {
   s.overlay.measure(s.base, s.k);
   s.orbit = createOrbitPlate(ui.orbit);
   s.feel = createScrollFeel({ stops: stopsPx, vh: VH });
+  if (returningToConclusion) {
+    const end = Math.round(unitsAt("end", .9) * VH());
+    const scroller = document.scrollingElement;
+    // The mobile atlas locks document scrolling. Wait for that layout to
+    // release before placing the reader at the conclusion on a fresh load.
+    for (let i = 0; i < 12 && scroller.scrollHeight - scroller.clientHeight < end; i++) {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      if (session !== s) return;
+    }
+    s.feel.jumpTo(end);
+  }
   s.ready = true;
   let queued = false;
   s.onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; frame(); }); } };

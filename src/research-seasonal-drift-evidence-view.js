@@ -29,7 +29,9 @@ const compactProofMedia = window.matchMedia("(max-width:680px)");
 if (root && curveSvg && orbitSvg && scrub && boundaryProofSvg) {
   const initialParams = new URLSearchParams(location.search);
   const state = {
-    index:indexForLongitude(315),
+    // 白露 opens 酉月, the month of the page's case (2026-09-13, 丁酉), so 02 and
+    // 03 start on the same four pillars as the opening example.
+    index:indexForLongitude(165),
     mode:initialParams.get("seasonalView") === "split" ? "split" : "total",
     exaggerate:initialParams.get("seasonalOrbitScale") !== "true"
   };
@@ -51,7 +53,7 @@ if (root && curveSvg && orbitSvg && scrub && boundaryProofSvg) {
     cx:235,
     cy:205,
     baseRadius:112,
-    labelRadius:151,
+    labelRadius:194,
     timeRadius:178
   });
 
@@ -104,7 +106,9 @@ if (root && curveSvg && orbitSvg && scrub && boundaryProofSvg) {
     const target = secondaryHashTarget();
     if (!target || !secondaryTools) return false;
     secondaryTools.open = true;
-    requestAnimationFrame(() => target.scrollIntoView({ block:"start" }));
+    if (!Number.isFinite(history.state?.appendixScroll)) {
+      requestAnimationFrame(() => target.scrollIntoView({ block:"start" }));
+    }
     return true;
   }
 
@@ -142,7 +146,7 @@ if (root && curveSvg && orbitSvg && scrub && boundaryProofSvg) {
       const label=svgEl("text",{
         x:left-12,y:y+4,"text-anchor":"end",class:"seasonal-proof-axis"
       },boundaryProofSvg);
-      label.textContent=tick===0?"0 d":tick+" d";
+      label.textContent=`${tick} 天`;
     }
 
     JIE_SUMMARY.rows.forEach((row,index)=>{
@@ -182,7 +186,7 @@ if (root && curveSvg && orbitSvg && scrub && boundaryProofSvg) {
         class:tick===0?"seasonal-proof-zero":"seasonal-proof-grid"
       },boundaryProofSvg);
       const label=svgEl("text",{x,y:22,"text-anchor":"middle",class:"seasonal-proof-axis"},boundaryProofSvg);
-      label.textContent=tick===0?"0":tick+" d";
+      label.textContent=`${tick} 天`;
     }
 
     JIE_SUMMARY.rows.forEach((row,index)=>{
@@ -471,11 +475,11 @@ if (root && curveSvg && orbitSvg && scrub && boundaryProofSvg) {
       }, orbitSvg);
       const label = svgEl("text", {
         x:labelPoint.x,
-        y:labelPoint.y+3,
+        y:labelPoint.y+5,
         class:`seasonal-orbit-bazi-label${selected ? " is-selected" : ""}`,
         "text-anchor":Math.abs(labelPoint.x-ORBIT.cx)<12 ? "middle" : labelPoint.x<ORBIT.cx ? "end" : "start"
       }, orbitSvg);
-      label.textContent = `${boundary.termName} · ${boundary.branch}`;
+      label.textContent = boundary.termName;
     }
   }
 
@@ -522,23 +526,6 @@ if (root && curveSvg && orbitSvg && scrub && boundaryProofSvg) {
       svgEl("circle",{
         cx:target.x,cy:target.y,r:boundary.yearBoundary?5.5:3.5,class:"seasonal-orbit-time-target"
       },group);
-
-      if (boundary.yearBoundary || selected) {
-        const labelPoint=orbitDirectionXY(boundary.longitudeDegrees,ORBIT.timeRadius+20);
-        const anchor=Math.abs(labelPoint.x-ORBIT.cx)<12?"middle":labelPoint.x<ORBIT.cx?"end":"start";
-        const label=svgEl("text",{
-          x:labelPoint.x,y:labelPoint.y+3,
-          "text-anchor":anchor,
-          class:"seasonal-orbit-time-label"
-        },group);
-        label.textContent=boundary.termName+" · 提前 "+advanceDays.toFixed(2)+" d";
-        // Side labels grow away from the orbit; on a phone the SVG meets the
-        // screen edge, so keep the whole label inside the viewBox.
-        const width=typeof label.getComputedTextLength==="function" ? label.getComputedTextLength() : 0;
-        const edge=6;
-        if (width>0 && anchor==="end" && labelPoint.x-width<edge) label.setAttribute("x",(edge+width).toFixed(2));
-        if (width>0 && anchor==="start" && labelPoint.x+width>ORBIT.width-edge) label.setAttribute("x",(ORBIT.width-edge-width).toFixed(2));
-      }
     }
   }
 
@@ -617,15 +604,18 @@ if (root && curveSvg && orbitSvg && scrub && boundaryProofSvg) {
       class:"seasonal-orbit-point seasonal-orbit-point-target"
     }, orbitSvg);
 
+    // The selected node's amount sits in the quiet middle of the orbit; the ring
+    // outside keeps only the twelve names, clear of the ticks and dots.
     const targetTerm = DATA.termNames[String(longitude)];
-    if (targetTerm) {
+    const evidence = JIE_BY_LONGITUDE.get(longitude);
+    if (targetTerm && evidence) {
       const label = svgEl("text", {
-        x:targetPoint.x,
-        y:targetPoint.y-14,
-        class:"seasonal-orbit-point-label",
+        x:ORBIT.cx,
+        y:ORBIT.cy+42,
+        class:"seasonal-orbit-time-label",
         "text-anchor":"middle"
       }, orbitSvg);
-      label.textContent = targetTerm;
+      label.textContent = `${targetTerm} · 提前 ${(-evidence.driftDays).toFixed(1)} 天`;
     }
 
     const hit = svgEl("circle", {
@@ -682,6 +672,9 @@ if (root && curveSvg && orbitSvg && scrub && boundaryProofSvg) {
     );
     set("seasonal-drift-selected-total",signedDays(drift,3));
     set("seasonal-drift-selected-total-human",humanDrift(drift,3));
+    set("seasonal-boundary-reading", JIE_BY_LONGITUDE.has(longitude)
+      ? `${namedTerm}比零線基準早約 ${(-drift).toFixed(1)} 天。`
+      : "選一個節，查看它相對零線基準的提前天數。");
     set("seasonal-drift-selected-shape",signedDays(shape,3));
     set("seasonal-drift-phase-value",signedDays(DATA.meanDriftDays,3));
     set("seasonal-drift-shape-span",`${DATA.peakToPeakDays.toFixed(3)} d`);

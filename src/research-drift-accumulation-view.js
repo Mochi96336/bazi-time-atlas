@@ -57,19 +57,17 @@ function render() {
   points.forEach((point, index) => {
     const g = el("g", { class:`rda-point${index === points.length - 1 ? " is-final" : ""}`, "data-delta-years":point.deltaYears, style:`--i:${index}` }, marks);
     el("circle", { cx:x(point.deltaYears), cy:y(point.driftDays), r:index === points.length - 1 ? 7 : 5.5 }, g);
-    // Label placement per epoch: the base sits below its point (the 1,980-year
-    // point is close to it horizontally and labels above); the final point
-    // labels above-left so it never meets the x-axis.
-    const anchorEnd = point.deltaYears === 24000;
-    const labelX = x(point.deltaYears) + (anchorEnd ? -14 : point.deltaYears === 0 ? -4 : 10);
-    const labelY = point.deltaYears === 0 ? y(point.driftDays) + 26
-      : anchorEnd ? y(point.driftDays) - 36
-        : y(point.driftDays) + (point.driftDays > -1 ? -18 : 24);
-    el("text", { x:labelX, y:labelY, class:"rda-value", "text-anchor":anchorEnd ? "end" : "start" }, g,
-      point.deltaYears === 0 ? "2026 基準" : `${point.year} · ${humanDays(point.driftDays)}`);
-    if (point.deltaYears) {
-      el("text", { x:labelX, y:labelY + 16, class:"rda-source", "text-anchor":anchorEnd ? "end" : "start" }, g, point.source);
-    }
+    // One line per epoch, on the side the dashed line does not cross: the base
+    // below its point, the middle two above-right, the final one level-left
+    // (the line arrives there from above).
+    const last = point.deltaYears === 24000;
+    const px = x(point.deltaYears), py = y(point.driftDays);
+    const value = el("text", {
+      x:last ? px - 16 : point.deltaYears === 0 ? px - 4 : px + 10,
+      y:last ? py + 6 : point.deltaYears === 0 ? py + 26 : point.driftDays > 0 ? py - 16 : py - 7,
+      class:"rda-value", "text-anchor":last ? "end" : "start"
+    }, g, point.deltaYears === 0 ? "2026 基準" : `${point.year} · ${humanDays(point.driftDays)}`);
+    if (point.deltaYears) el("tspan", { class:"rda-source", dx:8 }, value, point.source);
   });
 
   const [, p1980, p8000, p24000] = points;

@@ -5,6 +5,7 @@ export const VISUAL_CI_SUITES = Object.freeze({
     "check-material-shader.mjs"
   ],
   home: [
+    "check-home-fits-window.mjs",
     "check-mobile-material-budget.mjs",
     "check-mobile-camera-lifecycle.mjs",
     "check-camera-history-navigation.mjs",
@@ -34,6 +35,7 @@ export const VISUAL_CI_SUITES = Object.freeze({
   research: [
     "check-recurrence-lab.mjs",
     "check-research-task-hierarchy.mjs",
+    "check-research-appendix-history.mjs",
     "check-research-date-explorer.mjs",
     "check-astronomical-residuals.mjs",
     "check-four-pillar-determinacy.mjs",
