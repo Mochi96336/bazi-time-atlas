@@ -273,8 +273,15 @@ function measureLayout() {
   insets.clear();
 }
 
+// The home's tools close for the research view, state and all: hiding them by
+// style left the tools row usable and 分類 colours on the wheel.
+function closeTools() {
+  instrument.dispatchEvent(new CustomEvent("atlas-research-entering", { bubbles: true }));
+}
+
 async function enter({ opening }) {
   if (session) return;
+  closeTools();
   const returningToConclusion = !opening && location.hash === "#conclusion";
   const s = session = { ready: false, mobile: matchMedia("(max-width: 700px)").matches, sceneIndex: -1, poseKey: "", ledgerKey: "" };
   const animate = opening && !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -427,6 +434,7 @@ for (const a of researchLinks) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
     if (session) return;
+    closeTools(); // before the address changes, so Back does not reopen a panel
     if (instrument.dataset.followingNow === "true") {
       // A live clock has no chosen instant: Back should return to now, not to
       // the moment 現在 was last pressed.

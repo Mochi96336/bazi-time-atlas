@@ -116,6 +116,8 @@ activate(openControl, () => setAnalysisOpen(true));
 activate(closeControl, () => setAnalysisOpen(false));
 
 instrument?.addEventListener("atlas-analysis-request", () => setAnalysisOpen(true));
+// The research view has no tools: leave none of them open behind it.
+instrument?.addEventListener("atlas-research-entering", () => setAnalysisOpen(false));
 
 document.addEventListener("keydown", event => {
   if (event.key !== "Escape" || instrument?.dataset.analysisOpen !== "true") return;
