@@ -121,6 +121,8 @@ function initialize() {
   button.addEventListener("click", () => {
     applyOverlay(button.getAttribute("aria-pressed") !== "true");
   });
+  // Its colours are on the wheel itself, so closing the tools is not enough.
+  instrument.addEventListener("atlas-research-entering", () => applyOverlay(false));
 
   const observer = new MutationObserver(updateCurrentReadout);
   observer.observe(instrument, {
