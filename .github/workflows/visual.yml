@@ -84,7 +84,7 @@ jobs:
           echo "Visual suite aggregate: $VERIFY_RESULT"
           test "$VERIFY_RESULT" = "success"
       - name: Gather all screenshot shards
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           pattern: visual-shard-*
           path: tmp/visual-check/
